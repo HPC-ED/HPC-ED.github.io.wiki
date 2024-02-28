@@ -137,7 +137,8 @@ Simple Java script example: <https://codepen.io/joe-globus/pen/BabPqRE>
 
 Basic React example with Next.js routing:
 
-<pre><code>import { useEffect, useState, FormEvent } from "react";
+```javascript
+import { useEffect, useState, FormEvent } from "react";
 import NextLink from "next/link";
 import { search, authorization } from "@globus/sdk";
 import {
@@ -251,7 +252,8 @@ export default function Index() {
       </Container>
     </>
   );
-}</code></pre>
+}
+```
 
 ## Search using the Globus API
 
