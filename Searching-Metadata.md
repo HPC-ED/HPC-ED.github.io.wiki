@@ -1,5 +1,3 @@
-# Searching Metadata
-
 There are five tools or methods to search and display HPC-ED metadata:
 
 1. [Search on the ACCESS Operations Search Pilot Portal](#search-on-the-access-operation-search-pilot-portal)
