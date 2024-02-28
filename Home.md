@@ -1,12 +1,5 @@
 # HPC-ED Searching, Publishing, and Metadata
 
-Quick links:
-
-* [Introduction](#introduction)
-* [Publishing](#publishing-metadata)
-* [Searching](#searching)
-* [Metadata](#metadata)
-
 ## Introduction
 
 This document covers HPC-ED metadata publishing software tools and methods, with examples.
