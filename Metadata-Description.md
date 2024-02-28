@@ -6,16 +6,16 @@ This document lists HPC-ED metadata fields and their vocabularies. Metadata desc
 
 HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alliance.org/group/education-and-training-handling-research-data-ig/outcomes/recommendations-minimal-metadata-set) to aid harmonized discovery of learning resources.
 
-### Notes
+## Notes
 
 * Metadata field names are Case Sensitive
 * Fields are RDA recommended except when highlighted in GREEN to indicate HPC-ED or Globus extensions
 * Field Type “List of Text” indicates that multiple separate Text values can be published
 * **Alpha v1 Metadata** is our first metadata definition for project partners to use for initial development and testing, introduced December 2023.
 
-## Metadata Elements
+# Metadata Elements
 
-### Elements required by HPC-ED
+## Elements required by HPC-ED
 
 | Field name | Format type | Content | Example | 
 |------------|-------------|---------|---------|
@@ -27,7 +27,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Provider_ID | Text | Metadata publisher and maintainer. The Provider_ID is assigned  (initially by the Univ. of Chicago). Publishers must use their Provider_ID in entries they publish and own.  | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:111 |
 
 
-### Elements required by Globus
+## Elements required by Globus
 
 | Field name | Format type | Content | Example | 
 |------------|-------------|---------|---------|
@@ -36,7 +36,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | visible_to | Text | Always set to list [“public”] | public |
 
 
-### Elements suggested by HPC-ED (optional)
+## Elements suggested by HPC-ED (optional)
 
 
 | Abstract | Text | | |
@@ -53,7 +53,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Start_Datetime | Datetime | When is/was the live/recorded learning resource event in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone, e.g. 2023-11-05T08:15:30-05:00 is November 5, 2023, 8:15:30 am, US Eastern Standard Time. | |
 | Duration | Integer | Recorded, scheduled, or estimated completion minutes | "60" |
 
-#### Subject Vocabulary
+### Subject Vocabulary
 
 IMPORTANT: This field is NOT HPC-ED metadata or the subject of the learning resource. This field is required by Globus Search and contains the globally unique ID of each entry. It is generally not for human consumption and not displayed in search results. It is used by software as the unique key for an entry.
 
@@ -63,7 +63,7 @@ HPC-ED catalogs will use Subject values of the form:
 
 A provider or publisher may pick any <unique_id_at_provider> value they wish. A unique local ID from a local training catalog would be ideal, but a randomly generated UUID, or some other value may be used. When publishing data, this value determines whether an entry is new or being updated, i.e. a published Subject updates the entry with that Subject in the catalog.
 
-#### Target_Group Vocabulary
+### Target_Group Vocabulary
 
 Enter null, free text, or preferably one of the following terms to improve discoverability:
 
