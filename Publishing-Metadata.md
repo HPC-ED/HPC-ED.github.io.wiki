@@ -16,11 +16,11 @@ Globus Search ingest (`Gingest`) documents have two formats per [GIngest documen
 
 As detailed in the [HPC-ED Metadata Description](#metadata) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), the Subject field is the unique ID for each entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
 
-## Publish from the Command Line
+# Publish from the Command Line
 
 To publish from the command line use the Globus CLI. All Globus Search CLI commands start with "globus search".
 
-### Setup
+## Setup
 
 Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
 
@@ -43,7 +43,7 @@ Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
 1. $ export INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
 
-### Commands
+## Commands
 
 **Publish using the `ingest` command**
 
@@ -74,7 +74,7 @@ Globus Search ingest and delete commands are generally performed as background t
         $ globus search task show <TASK_ID>
 
 
-## Publish using the Python SDK
+# Publish using the Python SDK
 
 To publish from a Python program use the [Globus Python SDK](https://globus-sdk-python.readthedocs.io/en/stable/)
 
