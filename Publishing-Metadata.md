@@ -49,7 +49,7 @@ Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
 
      $ globus search ingest $INDEX_ID <FILE_NAME>
 
-Where <FILE_NAME> is a .json file in the format described in the [Globus Ingest (GIngest)](https://docs.globus.org/api/search/ingest/#gingest) documentation and which contains ‘content’ elements in the HPC-ED Metadata Description document format. See example*.json files in [HPC-ED_Catalog-Definition GitHub repo data/ directory](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/tree/main/data). It can be helpful to test your json file for syntax errors with a simple tool e.g. <https://jsonlint.com/> .
+Where <FILE_NAME> is a .json file in the format described in the [Globus Ingest (GIngest)](https://docs.globus.org/api/search/ingest/#gingest) documentation and which contains ‘content’ elements in the HPC-ED Metadata Description document format. See example*.json files in [HPC-ED_Catalog-Definition GitHub repo data/ directory](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/tree/main/data). It can be helpful to test your json file for syntax errors with a simple tool e.g. <https://jsonlint.com/> .  This command will add a new entry, or overwrite if an entry with the same "subject" already exists.
 
 **Delete one entry using the `subject delete` command**
 
