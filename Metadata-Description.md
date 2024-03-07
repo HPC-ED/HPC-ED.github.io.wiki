@@ -43,7 +43,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 |------------|-------------|---------|---------|
 | Version_Date | Datetime | When the learning resource was released in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone, e.g. 2023-11-05T08:15:30-05:00 is November 5, 2023, 8:15:30 am, US Eastern Standard Time. | 2023-11-05T08:15:30-05:00 |
 | Authors | List of Text | e.g. [“Author1_First Author1_Last”, “Author2_First Author2_Last”] | ["Susan Mehringer", "Richard Knepper", "Kate Cahill"] |
-| Keywords | List of Text | e.g. [“keyword1”, “keyword2”] | ["parallel", "vector", "thread"] |
+| Keywords | List of Text | e.g. [“keyword1”, “keyword2”]<br /> See [Keywords](#keywords) | ["parallel", "vector", "thread"] |
 | License | Text | Use null or one of these based on <https://choosealicense.com/>: <ul><li>Creative Commons</li><li>MIT</li><li>BSD</li><li>GPL</li><li>GNU</li></ul> | null |
 | Learning_Resource_Type | Text | Free text, or a selection from the [DublinCore Learning Resource Type](https://www.dublincore.org/specifications/lrmi/concept_schemes/learningResourceType/) | "Lecture recording" |
 | Learning_Outcome | List of Text | Use null or one of these based on Bloom's taxonomy, revised:<ul><li>Remember</li><br />Understand</li><br />Apply</li><br />Analyze</li><br />Evaluate</li><br />Create</li></ul> | "Analyze" |
@@ -52,6 +52,10 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Rating | Float | Average rating in the 0.0 to 5.0 range, will eventually be an average of the rating by members of the community | |
 | Start_Datetime | Datetime | When is/was the live/recorded learning resource event in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone, e.g. 2023-11-05T08:15:30-05:00 is November 5, 2023, 8:15:30 am, US Eastern Standard Time. | |
 | Duration | Integer | Recorded, scheduled, or estimated completion minutes | "60" |
+
+### Keywords
+
+The list of [ACCESS Tags](https://support.access-ci.org/tags) is a good place to start.
 
 ### Subject Vocabulary
 
