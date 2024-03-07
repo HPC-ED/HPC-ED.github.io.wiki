@@ -39,8 +39,9 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 ## Elements suggested by HPC-ED (optional)
 
 
-| Abstract | Text | | |
+| Field name | Format type | Content | Example | 
 |------------|-------------|---------|---------|
+| Abstract | Text | | |
 | Version_Date | Datetime | When the learning resource was released in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone, e.g. 2023-11-05T08:15:30-05:00 is November 5, 2023, 8:15:30 am, US Eastern Standard Time. | 2023-11-05T08:15:30-05:00 |
 | Authors | List of Text | e.g. [“Author1_First Author1_Last”, “Author2_First Author2_Last”] | ["Susan Mehringer", "Richard Knepper", "Kate Cahill"] |
 | Keywords | List of Text | e.g. [“keyword1”, “keyword2”]<br /> See [Keywords](#keywords) | ["parallel", "vector", "thread"] |
