@@ -46,7 +46,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Keywords | List of Text | e.g. [“keyword1”, “keyword2”]<br /> See [Keywords](#keywords) | ["parallel", "vector", "thread"] |
 | License | Text | Use null or one of these based on <https://choosealicense.com/>: <ul><li>Creative Commons</li><li>MIT</li><li>BSD</li><li>GPL</li><li>GNU</li></ul> | null |
 | Learning_Resource_Type | Text | Free text, or a selection from the [DublinCore Learning Resource Type](https://www.dublincore.org/specifications/lrmi/concept_schemes/learningResourceType/) | "Lecture recording" |
-| Learning_Outcome | List of Text | Use null or one of these based on Bloom's taxonomy, revised:<ul><li>Remember</li><br />Understand</li><br />Apply</li><br />Analyze</li><br />Evaluate</li><br />Create</li></ul> | "Analyze" |
+| Learning_Outcome | List of Text | Use null or one of these based on Bloom's taxonomy, revised:<ul><li>Remember</li><li>Understand</li><li>Apply</li><li>Analyze</li><li>Evaluate</li><li>Create</li></ul> | "Analyze" |
 | Target_Group | List of Text | [Target_Group vocabulary](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#target_group-vocabulary) | "Research community" |
 | Expertise_Level | List of Text | Select one of the following recommended terms:<ul><li>Beginner</li><li>Intermediate</li><li>Advanced</li><li>All</li></ul> | "Intermediate" |
 | Rating | Float | Average rating in the 0.0 to 5.0 range, will eventually be an average of the rating by members of the community | |
