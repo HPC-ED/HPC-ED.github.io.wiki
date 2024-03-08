@@ -92,7 +92,7 @@ Enter null, free text, or preferably one of the following terms to improve disco
 
 | Provider_ID | Description | 
 |------------|-------------|
-| [Abstract](urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898) | Cornell University Center for Advanced Computing | 
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898 | Cornell University Center for Advanced Computing | 
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:896 | Kean University |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:856 | San Diego Supercomputer Center |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:352 | Texas Advanced Computing Center |
