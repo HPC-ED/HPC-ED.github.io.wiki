@@ -14,7 +14,7 @@ Globus Search ingest (`Gingest`) documents have two formats per [GIngest documen
 * GMetaEntry format to publish a single entry ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
 * GMetaList format to publish multiple documents ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
 
-As detailed in the [HPC-ED Metadata Description](#metadata) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), the Subject field is the unique ID for each entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
+As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), the Subject field is the unique ID for each entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
 
 # Publish from the Command Line
 
