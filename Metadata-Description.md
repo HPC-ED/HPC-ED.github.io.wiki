@@ -24,7 +24,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Resource_URL_Type | Text | [DataCide identifierType](https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/relatedIdentifierType/), .e.g. ‘URL’ or ‘DOI’ | URL |
 | Cost | Text | ‘yes’, ‘no’, ‘maybe’, or a [NVS access restriction label](http://vocab.nerc.ac.uk/collection/L08/current/) | no |
 | Language | Text | [ISO639-1 codes](https://www.w3schools.com/tags/ref_language_codes.asp), e.g. ‘en’ for English | en |
-| Provider_ID | Text | Metadata publisher and maintainer. The Provider_ID is assigned  (initially by the Univ. of Chicago). Publishers must use their Provider_ID in entries they publish and own.  | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:111 |
+| Provider_ID | Text | Metadata publisher and maintainer. The Provider_ID is assigned  (initially by the Univ. of Chicago). Publishers must use their Provider_ID in entries they publish and own. [See Provider_ID](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description/_edit#provider_id)  | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:111 |
 
 
 ## Elements required by Globus
@@ -88,3 +88,14 @@ Enter null, free text, or preferably one of the following terms to improve disco
 * Publishers
 * Other
 
+### Provider_ID
+
+| Provider_ID | Description | 
+|------------|-------------|
+| [Abstract](urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898) | Cornell University Center for Advanced Computing | 
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:896 | Kean University |
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:856 | San Diego Supercomputer Center |
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:352 | Texas Advanced Computing Center |
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:897 | University of Chicago |
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:833 | ACCESS Support |
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:929 | Association of Computing Machines |
