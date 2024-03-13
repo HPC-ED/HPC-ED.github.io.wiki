@@ -9,25 +9,24 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 ## Notes
 
 * Metadata field names are Case Sensitive
-* Fields are RDA recommended except when highlighted in GREEN to indicate HPC-ED or Globus extensions
 * Field Type “List of Text” indicates that multiple separate Text values can be published
 * **Alpha v1 Metadata** is our first metadata definition for project partners to use for initial development and testing, introduced December 2023.
 
-# Metadata Elements
+# Metadata Fields
 
-## Elements required by HPC-ED
+## Fields required by HPC-ED
 
 | Field name | Format type | Content | Example | 
 |------------|-------------|---------|---------|
 | Title | Text | | Introduction to Slurm |
 | URL   | Text | Link to the learning resource | https://en.wikipedia.org/wiki/Slurm_Workload_Manager |
 | Resource_URL_Type | Text | [DataCide identifierType](https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/relatedIdentifierType/), .e.g. ‘URL’ or ‘DOI’ | URL |
-| Cost | Text | ‘yes’, ‘no’, ‘maybe’, or a [NVS access restriction label](http://vocab.nerc.ac.uk/collection/L08/current/) | no |
 | Language | Text | [ISO639-1 codes](https://www.w3schools.com/tags/ref_language_codes.asp), e.g. ‘en’ for English | en |
+| Cost | Text | ‘yes’, ‘no’, ‘maybe’, or a [NVS access restriction label](http://vocab.nerc.ac.uk/collection/L08/current/) | no |
 | Provider_ID | Text | Metadata publisher and maintainer. The Provider_ID is assigned  (initially by the Univ. of Chicago). Publishers must use their Provider_ID in entries they publish and own. [See Provider_ID](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description/_edit#provider_id)  | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:111 |
 
 
-## Elements required by Globus
+## Fields required by Globus
 
 | Field name | Format type | Content | Example | 
 |------------|-------------|---------|---------|
@@ -36,13 +35,13 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | visible_to | Text | Always set to list [“public”] | public |
 
 
-## Elements suggested by HPC-ED (optional)
+## Fields suggested by HPC-ED (optional)
 
 
 | Field name | Format type | Content | Example | 
 |------------|-------------|---------|---------|
 | Abstract | Text | | |
-| Version_Date | Datetime | When the learning resource was released in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone, e.g. 2023-11-05T08:15:30-05:00 is November 5, 2023, 8:15:30 am, US Eastern Standard Time. | 2023-11-05T08:15:30-05:00 |
+timezone, e.g. 2023-11-05T08:15:30-05:00 is November 5, 2023, 8:15:30 am, US Eastern Standard Time. | 2023-11-05T08:15:30-05:00 |
 | Authors | List of Text | e.g. [“Author1_First Author1_Last”, “Author2_First Author2_Last”] | ["Susan Mehringer", "Richard Knepper", "Kate Cahill"] |
 | Keywords | List of Text | e.g. [“keyword1”, “keyword2”]<br /> See [Keywords](#keywords) | ["parallel", "vector", "thread"] |
 | License | Text | Use null or one of these based on <https://choosealicense.com/>: <ul><li>Creative Commons</li><li>MIT</li><li>BSD</li><li>GPL</li><li>GNU</li></ul> | null |
