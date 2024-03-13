@@ -50,8 +50,8 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Target_Group | List of Text | [Target_Group vocabulary](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#target_group-vocabulary) | "Research community" |
 | Version_Date | Datetime | when is/was the learning resource released in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone | |
 | Start_Datetime | Datetime | When is/was the live/recorded learning resource event in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone | 2023-11-05T08:15:30-05:00 for November 5, 2023, 8:15:30 am, US Eastern Standard Time |
-| Duration | Integer | Recorded, scheduled, or estimated completion minutes | "60" |
-| Rating | Float | Average rating in the 0.0 to 5.0 range, will eventually be an average of the rating by members of the community | |
+| Duration | Integer | Recorded, scheduled, or estimated completion minutes | 60 |
+| Rating | Float | Average rating in the 0.0 to 5.0 range, will eventually be an average of the rating by members of the community | 2.1 |
 
 ### Keywords Vocabulary
 
