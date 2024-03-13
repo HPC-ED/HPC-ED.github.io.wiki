@@ -1,8 +1,8 @@
 This document lists HPC-ED metadata fields and their vocabularies. Metadata descriptions are versioned and labeled as 
 
-* Alpha in during early development by project partners, 
-* Beta when released for community development, and eventually as 
-* Production when we are fully deployed in production.
+* **Alpha** during early development by project partners, 
+* **Beta** when released for community development, and eventually as 
+* **Production** when we are fully deployed in production.
 
 HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alliance.org/group/education-and-training-handling-research-data-ig/outcomes/recommendations-minimal-metadata-set) to aid harmonized discovery of learning resources.
 
