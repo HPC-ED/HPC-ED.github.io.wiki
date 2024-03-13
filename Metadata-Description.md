@@ -52,7 +52,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Duration | Integer | Recorded, scheduled, or estimated completion minutes | "60" |
 | Rating | Float | Average rating in the 0.0 to 5.0 range, will eventually be an average of the rating by members of the community | |
 
-### Keywords
+### Keywords Vocabulary
 
 The list of [ACCESS Tags](https://support.access-ci.org/tags) is a good place to start.
 
