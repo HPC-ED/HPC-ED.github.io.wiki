@@ -89,7 +89,7 @@ Enter null, free text, or preferably one of the following terms to improve disco
 
 ### Provider_ID Vocabulary
 
-The Provider_ID is assigned (initially by the Univ. of Chicago). Publishers must use their Provider_ID in entries they publish and own.
+The Provider_ID is assigned by request; send email to hpc-ed-train@gmail.com. Publishers must use their Provider_ID in entries they publish and own.
 
 | Provider_ID | Description | 
 |------------|-------------|
