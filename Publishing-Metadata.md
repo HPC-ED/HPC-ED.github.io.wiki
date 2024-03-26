@@ -1,5 +1,7 @@
 Globus Search defines JSON document formats used to ingest entries and for search results. These documents include Globus Search defined metadata / fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](#metadata).
 
+Before you can publish, you need to be authorized and have a Provider_ID. The Provider_ID is assigned by request; send email to hpc-ed-train@gmail.com. 
+
 HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
 
     {
