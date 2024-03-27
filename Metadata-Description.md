@@ -43,7 +43,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alli
 | Abstract | Text | | |
 | Authors | List of Text | List of author names in "<First name Last name>" format | ["Susan Mehringer", "Richard Knepper", "Kate Cahill"] |
 | Expertise_Level | List of Text | Select one of the following recommended terms:<ul><li>Beginner</li><li>Intermediate</li><li>Advanced</li><li>All</li></ul> | "Intermediate" |
-| Keywords | List of Text | List of keywords. See [Keywords](#keywords) | ["parallel", "vector", "thread"] |
+| Keywords | List of Text | List of keywords. See [Keywords](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#keywords-vocabulary) | ["parallel", "vector", "thread"] |
 | Learning_Outcome | List of Text | Use null or one of these based on Bloom's taxonomy, revised:<ul><li>Remember</li><li>Understand</li><li>Apply</li><li>Analyze</li><li>Evaluate</li><li>Create</li></ul> | "Analyze" |
 | Learning_Resource_Type | Text | Free text, or a selection from the [DublinCore Learning Resource Type](https://www.dublincore.org/specifications/lrmi/concept_schemes/learningResourceType/) | "Lecture recording" |
 | License | Text | Use null or one of these based on <https://choosealicense.com/>: <ul><li>Creative Commons</li><li>MIT</li><li>BSD</li><li>GPL</li><li>GNU</li></ul> | null |
