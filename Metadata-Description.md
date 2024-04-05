@@ -93,10 +93,11 @@ The Provider_ID is assigned by request; send email to hpc-ed-train@gmail.com. Pu
 
 | Provider_ID | Description | 
 |------------|-------------|
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:833 | ACCESS Support |
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:929 | Association of Computing Machines |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898 | Cornell University Center for Advanced Computing | 
+| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:1028 | Florida State University |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:896 | Kean University |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:856 | San Diego Supercomputer Center |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:352 | Texas Advanced Computing Center |
 | urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:897 | University of Chicago |
-| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:833 | ACCESS Support |
-| urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:929 | Association of Computing Machines |
