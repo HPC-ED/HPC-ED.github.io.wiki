@@ -17,6 +17,8 @@ This project was started when a group of HPC community members got together to d
 
 
  
+![Survey_interest](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/c15dc06d-aace-4b81-a4ad-39768260f2c4)
+
 
 The HPC-ED project is currently in its pilot phase (as of September 2023) and we’re working to develop the tools to make this federated catalog available to the HPC education & training community.
 
@@ -29,19 +31,26 @@ We are planning to seek continuing funding after our 1-year pilot is over and in
 
 
 ## Overview of the proposed process
- 
+![Share_Discover](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/60279f0d-3414-466b-b341-910ef751b6fd)
+
 
 ## Glossary of terms
 
-Federated catalog
- 
-
 Discover
+
+Federated catalog
+![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/848f1cab-e280-4184-989d-39f5fc821fdf)
+
+
+
+
 
 FAIR
 
 Metadata
  
+![Metadata_RDA](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/7cdaa718-c0cb-4b14-bad6-82d8c2e37e88)
+
  
 
 
