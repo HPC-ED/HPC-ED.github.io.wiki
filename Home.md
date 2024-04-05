@@ -25,8 +25,7 @@ The HPC-ED project is currently in its pilot phase (as of September 2023) and we
 We are planning to seek continuing funding after our 1-year pilot is over and intend to expand this project accordingly. We hope the community continues to support this project and provide ideas and feedback so we can continue improving the sharing and discovery tools.
 
 
-
-
+HPC-ED is a CyberTraining Pilot Project (<a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2320977&HistoricalAwards=false">#2320977</a>) supported by the National Science Foundation. (link the project # to 
 
 
 
