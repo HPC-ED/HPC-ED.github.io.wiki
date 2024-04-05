@@ -36,28 +36,29 @@ We are planning to seek continuing funding after our 1-year pilot is over and in
 
 ## Glossary of terms
 
-Discover
+Discover - refers to the process of finding or identifying items within the catalog that match specific criteria or meet a particular need. This typically involves searching the catalog using keywords, filters, or other search criteria to locate items of interest.
 
-Federated catalog
+Federated catalog - a system or approach that integrates metadata and information about data resources from multiple, possibly distributed, sources. It provides a unified view or search interface to discover, access, and manage data across these disparate sources
+
+
+
 ![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/848f1cab-e280-4184-989d-39f5fc821fdf)
 
 
 
 
 
-FAIR
+FAIR - stands for Findable, Accessible, Interoperable, and Reusable. These principles are used to guide the management and sharing of data and other digital resources to ensure that they can be easily discovered, accessed, understood, and used by both humans and machines.
 
-Metadata
+Metadata - data that provides information about other data. Metadata describes various aspects of a piece of data, such as its content, format, structure, and context.
  
 ![Metadata_RDA](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/7cdaa718-c0cb-4b14-bad6-82d8c2e37e88)
 
  
 
+Publish - refers to the process of making items or resources available for others to discover and access, often with associated metadata and access permissions. When an item is published in a catalog, it means that it has been officially added to the catalog's collection and is now accessible to users who search or browse the catalog.
 
-
-Publish
-
-RESTful API
+RESTful API - (Representational State Transfer) is an architectural style for designing networked applications. It relies on a stateless, client-server communication protocol, typically HTTP, and uses standard HTTP methods (such as GET, POST, PUT, DELETE) for data manipulation.
 
 
 
