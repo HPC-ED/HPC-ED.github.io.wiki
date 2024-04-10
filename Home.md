@@ -39,8 +39,11 @@ Discover - refers to the process of finding or identifying items within the cata
 
 Federated catalog - a system or approach that integrates metadata and information about data resources from multiple, possibly distributed, sources. It provides a unified view or search interface to discover, access, and manage data across these disparate sources
 
-
+<!--
 ![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/blob/9847d00a010f7459cd98aacc3ff58ad7ffc5e511/assets/imgs/Federated_catalog.png)
+-->
+
+[[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Federated_catalog.png|alt=Federated Catalog]]
 
 
 FAIR - stands for Findable, Accessible, Interoperable, and Reusable. These principles are used to guide the management and sharing of data and other digital resources to ensure that they can be easily discovered, accessed, understood, and used by both humans and machines.
