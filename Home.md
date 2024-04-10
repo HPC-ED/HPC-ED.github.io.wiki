@@ -43,7 +43,7 @@ Federated catalog - a system or approach that integrates metadata and informatio
 
 ![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/848f1cab-e280-4184-989d-39f5fc821fdf)
 
-
+![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/assets/imgs/Federated_catalog.png)
 
 
 
