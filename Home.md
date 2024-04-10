@@ -43,8 +43,7 @@ Federated catalog - a system or approach that integrates metadata and informatio
 
 ![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/assets/9052466/848f1cab-e280-4184-989d-39f5fc821fdf)
 
-![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/assets/imgs/Federated_catalog.png)
-
+![Federated_catalog](https://github.com/HPC-ED/HPC-ED.github.io/blob/9847d00a010f7459cd98aacc3ff58ad7ffc5e511/assets/imgs/Federated_catalog.png)
 
 
 FAIR - stands for Findable, Accessible, Interoperable, and Reusable. These principles are used to guide the management and sharing of data and other digital resources to ensure that they can be easily discovered, accessed, understood, and used by both humans and machines.
