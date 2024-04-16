@@ -32,7 +32,7 @@ As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-E
 
 There are two primary methods and tools available for publishing as show in this graphic
 
-[[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Methods-n-Tools|alt=Publishing Methods & Tools]]
+[[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Methods-n-Tools.png|alt=Publishing Methods & Tools]]
 
 ## Publish from the Command Line
 
