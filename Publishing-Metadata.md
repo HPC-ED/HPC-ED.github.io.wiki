@@ -28,7 +28,7 @@ Globus Search ingest (`Gingest`) documents have two formats per [GIngest documen
 
 As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), one of the Globus required fields is the "Subject" field and represents the unique ID for each published entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
 
-# Publishing methods and tools
+# Publishing tools and methods
 
 There are two primary methods and tools available for publishing as show in this graphic
 
