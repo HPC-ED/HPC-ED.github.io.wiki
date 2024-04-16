@@ -1,3 +1,5 @@
+# Searching tools and methods
+
 There are five tools or methods to search and display HPC-ED metadata as shown in this graphic:
 
 [[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Search_Methods-n-Tools.png|alt=Search Methods & Tools]]
