@@ -1,12 +1,12 @@
 # Pre-Requisites
 
-Before you can publish, you need to be authorized and have a Provider_ID. The Provider_ID is assigned by request; send email to hpc-ed-train@gmail.com and identify which institution you will be publishing training metadata for.
+Publishers need to be assigned a Provider_ID and have credentials authorized to publish. The Provider_ID is assigned when requested by sending email to hpc-ed-train@gmail.com and identifying which institution you will be publishing training metadata for.
 
-In response, the HPC-ED project will assign you a Provider_ID and give you a credential that you can use to publish metadata.
+The HPC-ED project will assign you a Provider_ID and give you a credential for your institution that is authorize to publish metadata. During the Alpha testing phase, the credential you are given may be shared between developers publishing at your institution.
 
 # Publishing Formats
 
-Globus Search defines JSON document formats used to ingest entries (i.e. publish) and for search results. These documents include Globus Search defined metadata / fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](#metadata).
+Globus Search defines JSON document formats used to ingest entries (i.e. publish) and for search results. These documents include Globus Search defined metadata / fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](#metadata). These Globus Search JSON documents are like the envelope containing HPC-ED metadata inside.
 
 
 HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
@@ -18,10 +18,13 @@ HPC-ED defined metadata will always appear inside a `content` attribute in Globu
 	    }
     }
 
+
 Globus Search ingest (`Gingest`) documents have two formats per [GIngest documentation](https://docs.globus.org/api/search/ingest/#gingest):
 
 * GMetaEntry format to publish a single entry ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
 * GMetaList format to publish multiple documents ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
+
+## What identifies each published record (unique ID)
 
 As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), the Subject field is the unique ID for each entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
 
@@ -35,7 +38,7 @@ There are two primary methods and tools available for publishing as show in this
 
 To publish from the command line use the Globus CLI. All Globus Search CLI commands start with "globus search".
 
-##3 Setup
+### Setup
 
 Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
 
