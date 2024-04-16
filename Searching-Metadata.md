@@ -1,4 +1,6 @@
-There are five tools or methods to search and display HPC-ED metadata:
+There are five tools or methods to search and display HPC-ED metadata as shown in this graphic:
+
+[[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Search_Methods-n-Tools.png|alt=Search Methods & Tools]]
 
 1. [Search on the ACCESS Operations Search Pilot Portal](#search-on-the-access-operation-search-pilot-portal)
 1. [Search using the Globus CLI](#search-using-the-globus-cli) (Command Line Interface)
