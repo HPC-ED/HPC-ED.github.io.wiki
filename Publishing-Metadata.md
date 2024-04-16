@@ -1,9 +1,13 @@
-There are two primary methods and tools available for publishing as described in this graphic:
-[[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Tools.png|alt=Publishing Tools]]
+# Pre-Requisites
 
-Globus Search defines JSON document formats used to ingest entries and for search results. These documents include Globus Search defined metadata / fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](#metadata).
+Before you can publish, you need to be authorized and have a Provider_ID. The Provider_ID is assigned by request; send email to hpc-ed-train@gmail.com and identify which institution you will be publishing training metadata for.
 
-Before you can publish, you need to be authorized and have a Provider_ID. The Provider_ID is assigned by request; send email to hpc-ed-train@gmail.com. 
+In response, the HPC-ED project will assign you a Provider_ID and give you a credential that you can use to publish metadata.
+
+# Publishing Formats
+
+Globus Search defines JSON document formats used to ingest entries (i.e. publish) and for search results. These documents include Globus Search defined metadata / fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](#metadata).
+
 
 HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
 
@@ -21,11 +25,17 @@ Globus Search ingest (`Gingest`) documents have two formats per [GIngest documen
 
 As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), the Subject field is the unique ID for each entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
 
-# Publish from the Command Line
+# Publishing methods and tools
+
+There are two primary methods and tools available for publishing as show in this graphic
+
+[[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Tools.png|alt=Publishing Tools]]
+
+## Publish from the Command Line
 
 To publish from the command line use the Globus CLI. All Globus Search CLI commands start with "globus search".
 
-## Setup
+##3 Setup
 
 Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
 
@@ -48,7 +58,7 @@ Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
 1. $ export INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
 
-## Commands
+### Commands
 
 **Publish using the `ingest` command**
 
@@ -79,7 +89,7 @@ Globus Search ingest and delete commands are generally performed as background t
         $ globus search task show <TASK_ID>
 
 
-# Publish using the Python SDK
+## Publish using the Python SDK
 
 To publish from a Python program use the [Globus Python SDK](https://globus-sdk-python.readthedocs.io/en/stable/)
 
