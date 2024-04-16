@@ -96,4 +96,6 @@ Globus Search ingest and delete commands are generally performed as background t
 
 To publish from a Python program use the [Globus Python SDK](https://globus-sdk-python.readthedocs.io/en/stable/)
 
-[Example](https://github.com/HPC-ED/hpc-ed-publishing-example-1) for publishing and replacing all the metadata for a single publisher (provider).
+[Example](https://github.com/HPC-ED/hpc-ed-publishing-example-1) for publishing and replacing all the metadata for a single publisher (provider). This example assumes the input includes all your metadata for your organization. It first retrieves all your existing published metadata, then publishes all input metadata, and finally deletes entries you had previously published but were not in your input.
+
+Using both the Globus CLI and Globus SDK you can publish individual items, batches, or your entire set of metadata as in the above example.
