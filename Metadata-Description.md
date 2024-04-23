@@ -4,7 +4,7 @@ This document lists HPC-ED metadata fields and their vocabularies. Metadata desc
 * **Beta** when released for community development, and eventually as 
 * **Production** when we are fully deployed in production.
 
-HPC-ED implements the [RDA recommended minimal metadata set](https://www.rd-alliance.org/group/education-and-training-handling-research-data-ig/outcomes/recommendations-minimal-metadata-set) to aid harmonized discovery of learning resources.
+HPC-ED implements the [RDA recommended minimal metadata set](https://zenodo.org/records/6769695) to aid harmonized discovery of learning resources.
 
 ## Notes
 
