@@ -46,7 +46,7 @@ HPC-ED implements the [RDA recommended minimal metadata set](https://zenodo.org/
 | Keywords | List of Text | List of keywords. See [Keywords](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#keywords-vocabulary) | ["parallel", "vector", "thread"] |
 | Learning_Outcome | List of Text | Use null or one of these based on Bloom's taxonomy, revised:<ul><li>Remember</li><li>Understand</li><li>Apply</li><li>Analyze</li><li>Evaluate</li><li>Create</li></ul> | "Analyze" |
 | Learning_Resource_Type | Text | Free text, or a selection from the [DublinCore Learning Resource Type](https://www.dublincore.org/specifications/lrmi/concept_schemes/learningResourceType/) | "Lecture recording" |
-| License | Text | Use null or one of these based on <https://choosealicense.com/>: <ul><li>Creative Commons</li><li>MIT</li><li>BSD</li><li>GPL</li><li>GNU</li></ul> | null |
+| License | Text | License for the educational item itself.<br>Use null or one of these based on <https://choosealicense.com/>: <ul><li>Creative Commons</li><li>MIT</li><li>BSD</li><li>GPL</li><li>GNU</li></ul> | null |
 | Target_Group | List of Text | [Target_Group vocabulary](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#target_group-vocabulary) | "Research community" |
 | Version_Date | Datetime | when is/was the learning resource released in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone | |
 | Start_Datetime | Datetime | When is/was the live/recorded learning resource event in [ISO8601](https://www.w3.org/TR/NOTE-datetime) datetime with timezone | 2023-11-05T08:15:30-05:00 for November 5, 2023, 8:15:30 am, US Eastern Standard Time |
