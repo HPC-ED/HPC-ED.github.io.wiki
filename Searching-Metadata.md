@@ -86,9 +86,9 @@ Install the Globus CLI as detailed at <https://docs.globus.org/cli/>.
         
 1. Commands
 
- Note that commands that return multiple entries have a default limit which can be changed using a command line parameter.
+ Note that commands that return multiple entries have a default limit of 10, which can be changed using a command line parameter.  
 
- * Search using a simple query
+ * Search using a simple query.  
  
         $ globus search query $INDEX_ID -q \*
         Text output for queries only shows the 'subject' which identifies each document.
