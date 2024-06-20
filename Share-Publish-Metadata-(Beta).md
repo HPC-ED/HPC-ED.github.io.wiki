@@ -6,7 +6,7 @@ Python 3 must be installed to publish.  [Detailed instructions](#reference-insta
 
 # Publishing Formats
 
-Sharing information on resources and events via HPC-ED is done by specifying metadata describing the materials in a JSON document defined by Globus Search.  Details on the fields in the JSON document can be found in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/).
+A JSON document is used to publish information on resources and events to the HPC-ED catalog.  The JSON document is defined by Globus Search, and specifies metadata describing the materials.  Details on the fields in the JSON document can be found in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/).
 
 * The JSON document includes fields required by Globus that contain identifying information, similar to an address on an envelope.  See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description).
 
@@ -24,8 +24,8 @@ The "Subject" field (one of the Globus required fields) represents the unique ID
 
 Globus Search ingest (`Gingest`) documents have two formats per [GIngest documentation](https://docs.globus.org/api/search/ingest/#gingest):
 
-* GMetaEntry format to publish a single entry ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
-* GMetaList format to publish multiple documents ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
+* GMetaEntry format to publish a *single entry* ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
+* GMetaList format to publish *multiple entries* ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
 
 
 
