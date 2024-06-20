@@ -1,13 +1,12 @@
-# Pre-Requisites
+# Pre-Requisites to Publish
 
-Publishers need to be assigned a Provider_ID and have credentials authorized to publish. The Provider_ID is assigned when requested by sending an email to hpc-ed-train@gmail.com and identifying which institution you will be publishing training metadata for. 
+Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog. To obtain these, send an email to hpc-ed-train@gmail.com identifying which institution you will be publishing training metadata for. 
 
-
-The HPC-ED project will assign you a Provider_ID and give you a credential for your institution that is authorized to publish metadata. The credentials you are given consist of a Client_ID and a Client_Secret, both of which are necessary for publishing. During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.
+During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.  
 
 # Publishing Formats
 
-Globus Search defines JSON document formats used to ingest entries (i.e. publish) and for search results. These documents include Globus Search defined metadata/fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description). These Globus Search JSON documents are like the envelope containing HPC-ED metadata inside.
+Globus Search defines JSON document formats used to `ingest` entries (i.e. share or publish) and for search results. These documents include Globus Search defined metadata/fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description). These Globus Search JSON documents are like the envelope containing HPC-ED metadata inside.
 
 
 HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
@@ -35,20 +34,20 @@ There are two primary methods and tools available for publishing as shown in thi
 
 [[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Methods-n-Tools.png|alt=Publishing Methods & Tools]]
 
-## Setup
+## Setup - Install Python 3
 To publish with Globus CLI or with Globus SDK for Python, Python 3 must be first installed. You may download the newest version of Python (Python 3.12.4 as of June 2024) [here](https://www.python.org/downloads/).
 
 Once the installation is completed, check if Python is installed properly. Open a terminal (macOS and Linux) or Command Prompt (Windows), and type the following:
 
 
-### Python: macOS and Linux
+#### Python: macOS and Linux
 ```
 $ python --version
 $ python3 --version
 ```
 If Python 3 is installed, then at least one of the commands prints out 'Python 3.x.x', and you should remember to use that Python command. For simplicity, this tutorial will use 'python3' as the default command going forward, so substitute 'python' in as needed.
 
-### Python: Windows
+#### Python: Windows
 ```
 > py -3 --version
 ```
@@ -57,7 +56,7 @@ If Python 3 is installed, then it should print out 'Python 3.x.x'.
 ## Packages
 Once Python 3 is successfully installed, you can now install the necessary packages.
 
-### Packages: macOS and Linux
+#### Packages: macOS and Linux
 ```
 $ python3 -m pip install globus-cli globus-sdk
 ```
@@ -66,7 +65,7 @@ Confirm 'globus-cli' and 'globus-sdk' are installed with the commands below. If 
 ```
 $ python3 -m pip show <package_name>
 ```
-### Packages: Windows
+#### Packages: Windows
 ```
 > py -3 -m pip install globus-cli globus-sdk
 ```
