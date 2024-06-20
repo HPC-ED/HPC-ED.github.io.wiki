@@ -1,4 +1,4 @@
-# Pre-Requisites to Publish
+# Prerequisites to Publish
 
 Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog. To obtain these, send an email to hpc-ed-train@gmail.com identifying which institution you will be publishing training metadata for. 
 
