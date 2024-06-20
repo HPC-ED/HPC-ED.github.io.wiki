@@ -6,10 +6,13 @@ Python 3 must be installed to publish.  [Detailed instructions](#reference-insta
 
 # Publishing Formats
 
-Globus Search defines JSON document formats used to `ingest` entries (i.e. share or publish) and for search results. These documents include Globus Search defined metadata/fields used to manage entries in an index. See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description). These Globus Search JSON documents are like the envelope containing HPC-ED metadata inside.
+Sharing information on resources and events via HPC-ED is done by specifying metadata describing the materials in a JSON document defined by Globus Search.  Details on the fields in the JSON document can be found in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/).
 
+* The JSON document includes fields required by Globus that contain identifying information, similar to an address on an envelope.  See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description).
 
-HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
+The "Subject" field (one of the Globus required fields) represents the unique ID for each published entry.  If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced. 
+
+* The JSON document also contains fields required by HPC-ED which describe the resource or event you want to add to the catalog.  HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
 
     {
         <Globus fields>
@@ -24,9 +27,7 @@ Globus Search ingest (`Gingest`) documents have two formats per [GIngest documen
 * GMetaEntry format to publish a single entry ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
 * GMetaList format to publish multiple documents ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
 
-## What identifies each published record (unique ID)
 
-As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/), one of the Globus required fields is the "Subject" field and represents the unique ID for each published entry. If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced.
 
 # Publishing tools and methods
 
