@@ -8,18 +8,17 @@ Python 3 must be installed to publish.  [Detailed instructions](#reference-insta
 
 A JSON document is used to publish information on resources and events to the HPC-ED catalog.  The JSON document is defined by Globus Search, and specifies metadata describing the materials.  Details on the fields in the JSON document can be found in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) and the [Globus Search Overview](https://docs.globus.org/api/search/overview/).
 
-* The JSON document includes fields required by Globus that contain identifying information, similar to an address on an envelope.  See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description).
+* **Fields required by Globus:** The JSON document includes fields required by Globus that contain identifying information, similar to an address on an envelope.  See *Required by Globus* fields in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description).
+    * The `Subject` field (one of the Globus required fields) represents the unique ID for each published entry.  If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced. 
 
-The "Subject" field (one of the Globus required fields) represents the unique ID for each published entry.  If an entry is published with a new Subject, it will be added to the index, but when an entry is published with a Subject that already exists in the index, that entry will be updated/replaced. 
+* **Fields required by HPC-ED:** The JSON document also contains fields required by HPC-ED which describe the resource or event you want to add to the catalog.  HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
 
-* The JSON document also contains fields required by HPC-ED which describe the resource or event you want to add to the catalog.  HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
-
-    {
-        <Globus fields>
-        {‘content’:
-            <HPC-ED document and fields>
-        }
-    }
+         {
+             <Globus fields>
+             {‘content’:
+                 <HPC-ED document and fields>
+             }
+         }
 
 
 Globus Search ingest (`Gingest`) documents have two formats per [GIngest documentation](https://docs.globus.org/api/search/ingest/#gingest):
@@ -31,26 +30,28 @@ Globus Search ingest (`Gingest`) documents have two formats per [GIngest documen
 
 # Publishing tools and methods
 
-There are two primary methods and tools available for publishing as shown in this graphic
+There are two primary methods and tools available for publishing as shown in this graphic:
+1. Using Globus Search metadata and HPC-ED metadata and the Globus CLI
+1. Using any metadata and Python with the Python SDK.
 
 [[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Methods-n-Tools.png|alt=Publishing Methods & Tools]]
 
 
 
 
-## Publish from the Command Line
+# Publish from the Command Line
 
-To publish from the command line, use Globus CLI. You will need the Client_ID and Client_Secret from above. 
+To publish from the command line, use Globus CLI. You will need  
 
 ### Environment Setup
 
-
-1. To start, define environment variables with your credentials. In macOS and Linux, do:  
+1. Define environment variables with the Client_ID and Client_Secret as described in the prerequisites section.
+     * In macOS and Linux:  
     
         $ export GLOBUS_CLI_CLIENT_ID="<Client_Id>"
         $ export GLOBUS_CLI_CLIENT_SECRET="<Client_Secret>"  
 
-1. or in Windows, do:
+     * In Windows:
 
         > set GLOBUS_CLI_CLIENT_ID="<Client_Id>"
         > set GLOBUS_CLI_CLIENT_SECRET="<Client_Secret>"
