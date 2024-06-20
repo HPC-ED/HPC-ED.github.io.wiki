@@ -1,8 +1,8 @@
 # Prerequisites to Publish
 
-Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog. To obtain these, send an email to hpc-ed-train@gmail.com identifying which institution you will be publishing training metadata for. 
+Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog. To obtain these, send an email to hpc-ed-train@gmail.com identifying which institution you will be publishing training metadata for. During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.  
 
-During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.  
+Python 3 must be installed to publish.  [Detailed instructions](#reference-install-python-3-on-macos-or-linux) are included below for reference.
 
 # Publishing Formats
 
@@ -33,48 +33,6 @@ As detailed in the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-E
 There are two primary methods and tools available for publishing as shown in this graphic
 
 [[https://github.com/HPC-ED/HPC-ED.github.io/blob/main/assets/imgs/Publishing_Methods-n-Tools.png|alt=Publishing Methods & Tools]]
-
-## Setup - Install Python 3
-To publish with Globus CLI or with Globus SDK for Python, Python 3 must be first installed. You may download the newest version of Python (Python 3.12.4 as of June 2024) [here](https://www.python.org/downloads/).
-
-Once the installation is completed, check if Python is installed properly. Open a terminal (macOS and Linux) or Command Prompt (Windows), and type the following:
-
-
-#### Python: macOS and Linux
-```
-$ python --version
-$ python3 --version
-```
-If Python 3 is installed, then at least one of the commands prints out 'Python 3.x.x', and you should remember to use that Python command. For simplicity, this tutorial will use 'python3' as the default command going forward, so substitute 'python' in as needed.
-
-#### Python: Windows
-```
-> py -3 --version
-```
-If Python 3 is installed, then it should print out 'Python 3.x.x'.
-
-## Packages
-Once Python 3 is successfully installed, you can now install the necessary packages.
-
-#### Packages: macOS and Linux
-```
-$ python3 -m pip install globus-cli globus-sdk
-```
-
-Confirm 'globus-cli' and 'globus-sdk' are installed with the commands below. If a package is not installed, a warning will be shown.
-```
-$ python3 -m pip show <package_name>
-```
-#### Packages: Windows
-```
-> py -3 -m pip install globus-cli globus-sdk
-```
-
-Confirm 'globus-cli' and 'globus-sdk' are installed with the command below. If a package is not installed, a warning will be shown.
-```
-> py -3 -m pip show <package_name>
-```
-
 
 
 
@@ -283,3 +241,47 @@ for task in task_list["tasks"]:
 Here is an [example](https://github.com/HPC-ED/hpc-ed-publishing-example-1) for publishing and replacing all the metadata for a single publisher (provider). This example assumes the input includes all your metadata for your organization. It first retrieves all your existing published metadata, then publishes all input metadata, and finally deletes entries you had previously published but were not in your input.
 
 Using both the Globus CLI and Globus SDK you can publish individual items, batches, or your entire set of metadata as in the above example.
+
+## Reference: Install Python 3 on macOS or Linux
+ 
+To publish with Globus CLI or with Globus SDK for Python, Python 3 must be first installed. You may download the newest version of Python (Python 3.12.4 as of June 2024) [here](https://www.python.org/downloads/).
+
+Once the installation is completed, check if Python is installed properly. Open a terminal (macOS and Linux) or Command Prompt (Windows), and type the following:
+
+
+#### Python: macOS and Linux
+```
+$ python --version
+$ python3 --version
+```
+If Python 3 is installed, then at least one of the commands prints out 'Python 3.x.x', and you should remember to use that Python command. For simplicity, this tutorial will use 'python3' as the default command going forward, so substitute 'python' in as needed.
+
+#### Python: Windows
+```
+> py -3 --version
+```
+If Python 3 is installed, then it should print out 'Python 3.x.x'.
+
+## Packages
+Once Python 3 is successfully installed, you can now install the necessary packages.
+
+#### Packages: macOS and Linux
+```
+$ python3 -m pip install globus-cli globus-sdk
+```
+
+Confirm 'globus-cli' and 'globus-sdk' are installed with the commands below. If a package is not installed, a warning will be shown.
+```
+$ python3 -m pip show <package_name>
+```
+#### Packages: Windows
+```
+> py -3 -m pip install globus-cli globus-sdk
+```
+
+Confirm 'globus-cli' and 'globus-sdk' are installed with the command below. If a package is not installed, a warning will be shown.
+```
+> py -3 -m pip show <package_name>
+```
+
+
