@@ -48,17 +48,17 @@ To publish from the command line, use Globus CLI. You will need
 1. Define environment variables with the Client_ID and Client_Secret as described in the prerequisites section.
      * In macOS and Linux:  
     
-        $ export GLOBUS_CLI_CLIENT_ID="<Client_Id>"
-        $ export GLOBUS_CLI_CLIENT_SECRET="<Client_Secret>"  
+            $ export GLOBUS_CLI_CLIENT_ID="<Client_Id>"  
+            $ export GLOBUS_CLI_CLIENT_SECRET="<Client_Secret>"  
 
      * In Windows:
 
-        > set GLOBUS_CLI_CLIENT_ID="<Client_Id>"
-        > set GLOBUS_CLI_CLIENT_SECRET="<Client_Secret>"
+            > set GLOBUS_CLI_CLIENT_ID="<Client_Id>"  
+            > set GLOBUS_CLI_CLIENT_SECRET="<Client_Secret>"
 
 1. With credentials set, you now can see indexes you have access to. You may only publish to indexes you are either a writer or an owner of. List available indexes (for macOS, Linux, and Windows):
 
-        globus search index list
+            globus search index list
 
 1. This should bring up a message like below.
 
@@ -70,64 +70,80 @@ To publish from the command line, use Globus CLI. You will need
 
 1. Define an environment variable with the INDEX_ID of the catalog you want to publish to.
 
-1. For macOS and Linux:
+    * For macOS and Linux:
 
-        $ export INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
+            $ export INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
-1. For Windows:
+    * For Windows:
 
-        > set INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
+            > set INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
 
 
-### Commands to Publish
+### Commands used to Publish
 
-**Publish using the `ingest` command**
+First prepare a JSON file as described earlier in [Publishing Formats](#publishing-formats).  <FILE_NAME> will be used for this file in the example below.  Before running the example commands below, it can be helpful to test your JSON file for syntax errors with a simple tool e.g. <https://jsonlint.com/>.
 
-For macOS and Linux:
+#### Publish using the `ingest` command
+
+* For macOS and Linux:
 
         $ globus search ingest $INDEX_ID <FILE_NAME>
 
-For Windows:
+* For Windows:
 
         > globus search ingest $%INDEX_ID% <FILE_NAME>
 
-Where <FILE_NAME> is a .json file in the format described in the [Globus Ingest (GIngest)](https://docs.globus.org/api/search/ingest/#gingest) documentation and which contains ‘content’ elements in the HPC-ED Metadata Description document format. See example*.json files in [HPC-ED_Catalog-Definition GitHub repo data/ directory](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/tree/main/data). It can be helpful to test your JSON file for syntax errors with a simple tool e.g. <https://jsonlint.com/>.
-
-**Delete one entry using the `subject delete` command**  
-&lt;subject&gt; should be replaced with an appropriate string, such as "urn:ogf:glue2:uiuc.edu:resource:84600".
-
-For macOS and Linux:
-
-        $ globus search subject delete $INDEX_ID "<subject>"
-For Windows:
-
-        > globus search subject delete %INDEX_ID% "<subject>"
-
-**Delete one or more entries using the `delete-by-query` command**  
-With this command, all entries that match the query will be queued for deletion. &lt;query_string&gt; should be replaced with an appropriate string, such as "Provider_ID:urn:ogf:glue2:uiuc.edu:provider:64".    
-
-For macOS and Linux:
-
-        $ globus search delete-by-query -q <query_string> $INDEX_ID
-
-For Windows:
-
-        > globus search delete-by-query -q <query_string> %INDEX_ID%
 
 
+#### Check your task
 
-**View Tasks**
-
-When you ingest/delete, the commands are generally performed as background tasks. You can track the progress of tasks with these commands. 
+The commands shown in these examples are generally performed as background tasks. You can track the progress of tasks with these commands. After issuing one of the commands, first view all tasks to find your <TASK_ID>, then you can view just that task.
 
 * To view all tasks:
 
-        globus search task list    
+        globus search task list  
 
 * To view the status of a single task:
 
         globus search task show <TASK_ID>
+
+#### Check your entries
+
+After using `ingest` to add a resource to the catalog, then checking that the task has completed, you can also check the entry by ENTER TWO WAYS TO CHECK ENTRIES HERE
+
+#### Updating an entry
+
+The "Subject" field in your JSON file contains the unique ID for each published entry.  If you publish an entry with a Subject that already exists in the index, that entry will be replaced with the new entry.
+
+#### Removing one or more entries
+
+* Delete one entry using the `subject delete` command
+
+&lt;subject&gt; should be replaced with an appropriate string, such as "urn:ogf:glue2:uiuc.edu:resource:84600".
+
+    * For macOS and Linux:
+
+            $ globus search subject delete $INDEX_ID "<subject>"
+
+    * For Windows:
+
+            > globus search subject delete %INDEX_ID% "<subject>"
+
+* Delete one or more entries using the `delete-by-query` command 
+With this command, all entries that match the query will be queued for deletion. &lt;query_string&gt; should be replaced with an appropriate string, such as "Provider_ID:urn:ogf:glue2:uiuc.edu:provider:64".    
+
+    * For macOS and Linux:
+
+            $ globus search delete-by-query -q <query_string> $INDEX_ID
+
+    * For Windows:
+
+            > globus search delete-by-query -q <query_string> %INDEX_ID%
+
+
+
+
 
 
 ## Publish using the Python SDK
