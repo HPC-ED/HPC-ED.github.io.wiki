@@ -299,7 +299,7 @@ search_client = globus_sdk.SearchClient()
          "offset": 20,
          "count": 30,
          "has_next_page": true
-      }
+       }
 
 
 ## Search using the Globus SDK for Javascript
@@ -443,7 +443,7 @@ If there are special characters in `<QUERY_STRING>` such as `:`, `+`, and so on,
 For example, if the query string is `Authors:Steve AND Provider_ID:"urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898"`, which means the search returns entries that belong to Cornell University Center for Advanced Computing and written by Steve. It is converted to `Authors%3ASteve%20AND%20Provider%5FID%3A%22urn%3Aogf%2Eorg%3Aglue2%3Aaccess%2Dci%2Eorg%3Aresource%3Acider%3Ainfrastructure%2Eorganizations%3A898%22` and the Globus API command is:
 
 ```
-curl -XGET 'https://search.api.globus.org/v1/index/0e8be9d5-99d7-4641-ae43-f72b40bb8a5c/search?q=Authors%3ASteve%20AND%20Provider%5FID%3A%22urn%3Aogf%2Eorg%3Aglue2%3Aaccess%2Dci%2Eorg%3Aresource%3Acider%3Ainfrastructure%2Eorganizations%3A898%22&advanced=true&limit=0&offset=0'                      
+curl -XGET 'https://search.api.globus.org/v1/index/0e8be9d5-99d7-4641-ae43-f72b40bb8a5c/search?q=Authors%3ASteve%20AND%20Provider%5FID%3A%22urn%3Aogf%2Eorg%3Aglue2%3Aaccess%2Dci%2Eorg%3Aresource%3Acider%3Ainfrastructure%2Eorganizations%3A898%22&advanced=true&limit=10&offset=0'                      
 ```
 
 NOTE: For Windows users experiencing an error with the Port number, use double quotation marks instead of single quotation marks around the URL.
