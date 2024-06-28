@@ -100,11 +100,11 @@ Below is an example GSearchResult returned from Globus CLI.
 In the example, Globus API has discovered 21 entries with the search query. However, this single response does not contain all 21 entries, as the limit is 10. Because there are more entries, `"has_next_page"` is true, and more entries can be retrieved by specifying the `offset`. To retrieve the rest, search again with `offset` changed to 10 and 20, to retrieve entries 11 to 20, and 21. It is possible to set the `limit` to 21 to retrieve the entries at once. 
 
 
-## Search on the ACCESS Operation Search Pilot Portal
+# Search on the ACCESS Operation Search Pilot Portal
 
 The ACCESS Operations Search [Pilot Portal](https://search-pilot.operations.access-ci.org/) is built using the [Django Globus Portal Framework (DGPF)](https://github.com/globus/django-globus-portal-framework).
 
-## Search using the Globus CLI
+# Search using the Globus CLI
 
 To search from the command line, use the [Globus CLI](https://docs.globus.org/cli/). All Globus Search CLI commands start with "globus search".
 
@@ -243,7 +243,7 @@ Install the Globus CLI as detailed in the [HPC-ED Wiki page (fix link here)](goo
 
  
 
-## Search using the Globus SDK for Python
+# Search using the Globus SDK for Python
 
 To [search from a Python program](https://globus-sdk-python.readthedocs.io/en/stable/services/search.html), install and use the [Globus SDK for Python.](https://globus-sdk-python.readthedocs.io/en/stable/).
 
@@ -302,7 +302,7 @@ search_client = globus_sdk.SearchClient()
        }
 
 
-## Search using the Globus SDK for Javascript
+# Search using the Globus SDK for Javascript
 
 To [search from Java script](https://globus.github.io/globus-sdk-javascript/modules/_globus_sdk.search.html) install and use the [Globus Java (script) SDK](https://github.com/globus/globus-sdk-javascript#readme).
 
@@ -428,7 +428,7 @@ export default function Index() {
 }
 ```
 
-## Search using the Globus API
+# Search using the Globus API
 
 To [search using the Globus API](https://docs.globus.org/api/search/reference/) use an HTTP client like `curl`. It is pre-installed on macOS, Linux, and newer versions of Windows. Searching with Globus API does not require a Client ID nor a Client secret, as an Index_ID is sufficient.
 
