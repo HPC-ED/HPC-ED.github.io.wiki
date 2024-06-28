@@ -304,6 +304,8 @@ search_client = globus_sdk.SearchClient()
 
 # Search using the Globus SDK for Javascript
 
+(I don't have too much experience with javascript, will look into this later if needed)
+
 To [search from Java script](https://globus.github.io/globus-sdk-javascript/modules/_globus_sdk.search.html) install and use the [Globus Java (script) SDK](https://github.com/globus/globus-sdk-javascript#readme).
 
 Simple Java script example: <https://codepen.io/joe-globus/pen/BabPqRE>
