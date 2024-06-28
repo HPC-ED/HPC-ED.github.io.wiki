@@ -22,12 +22,12 @@ A JSON document is used to publish information on resources and events to the HP
 
 * **Fields required by HPC-ED:** The JSON document also contains fields required by HPC-ED which describe the resource or event you want to add to the catalog.  HPC-ED defined metadata will always appear inside a `content` attribute in Globus Search documents, like this:
 
-         {
-             <Globus fields>
-             {‘content’:
-                 <HPC-ED document and fields>
-             }
-         }
+      {
+          <Globus fields>
+          {‘content’:
+              <HPC-ED document and fields>
+          }
+      }
 
 Globus Search ingest (`Gingest`) documents have two formats per [GIngest documentation](https://docs.globus.org/api/search/ingest/#gingest):
 
@@ -53,7 +53,7 @@ To publish from the command line, use Globus CLI. You will need
 
 1. Download Python and Globus CLI.
 
-1. Define environment variables with the Client_ID and Client_Secret as described in the prerequisites section.
+1. Define environment variables with the `<Client_ID>` and `<Client_Secret>` as described in the prerequisites section.
      * In macOS and Linux:  
     
             $ export GLOBUS_CLI_CLIENT_ID=<Client_Id>  
@@ -66,25 +66,25 @@ To publish from the command line, use Globus CLI. You will need
 
 1. With credentials set, you now can see indexes, or catalogs, you have access to.  You may only publish to indexes you are either a writer or an owner of.  List available indexes (for macOS, Linux, and Windows):
 
-            globus search index list
+       globus search index list
 
     This should bring up a message like below.
 
-        Index ID                             | Display Name     | Status | Permissions
-        ------------------------------------ | ---------------- | ------ | -----------
-        c1b60556-b9d3-4c2a-a2e1-e297c079abbf | Globus Tutorials | open   | writer     
-        0e8be9d5-99d7-4641-ae43-f72b40bb8a5c | HPC-ED Alpha v1  | open   | owner
-        …
+       Index ID                             | Display Name     | Status | Permissions
+       ------------------------------------ | ---------------- | ------ | -----------
+       c1b60556-b9d3-4c2a-a2e1-e297c079abbf | Globus Tutorials | open   | writer     
+       0e8be9d5-99d7-4641-ae43-f72b40bb8a5c | HPC-ED Alpha v1  | open   | owner
+       …
 
 1. Define an environment variable `INDEX_ID` with the Index ID of the catalog you want to publish to.
 
    * In macOS and Linux:
 
-            $ export INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
+         $ export INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
    * In Windows:
 
-            > set INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
+         > set INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
 
 ### Prepare a JSON File to Publish
@@ -96,24 +96,24 @@ First prepare a JSON file as described earlier in [Publishing Formats](#publishi
 
 * In macOS and Linux:
 
-        $ globus search ingest $INDEX_ID <FILE_NAME>
+      $ globus search ingest $INDEX_ID <FILE_NAME>
 
 * In Windows:
 
-        > globus search ingest %INDEX_ID% <FILE_NAME>
+      > globus search ingest %INDEX_ID% <FILE_NAME>
 
 
 #### Check Your Task
 
-The commands shown in these examples are generally performed as background tasks.  The progress of the tasks can be tracked with these commands.  There will be a `<TASK_ID>` in the output after issuing one of the commands, or you may find your `<TASK_ID>` by viewing all tasks. You can view the progress of that task. 
+The commands shown in these examples are generally performed as background tasks.  The progress of the tasks can be tracked with these commands.  There is a `<TASK_ID>` in the output after issuing one of the commands, or you may find your `<TASK_ID>` by viewing all tasks. You can then view the progress of that task. 
 
 * To view all tasks:
 
-        globus search task list  
+      globus search task list  
 
 * To view the status of a single task:
 
-        globus search task show <TASK_ID>
+      globus search task show <TASK_ID>
 
 
 #### Check Your Entries
@@ -122,11 +122,11 @@ After using `ingest` to add a resource to the catalog, then checking that the ta
 
 * In macOS and Linux:
 
-        $ globus search subject show $INDEX_ID <SUBJECT>
+      $ globus search subject show $INDEX_ID <SUBJECT>
 
 * In Windows:
 
-        > globus search subject show %INDEX_ID% <SUBJECT>
+      > globus search subject show %INDEX_ID% <SUBJECT>
 
 
 #### Update an Entry
@@ -140,23 +140,23 @@ The "Subject" field in your JSON file contains the unique ID for each published 
 
     * In macOS and Linux:
 
-            $ globus search subject delete $INDEX_ID <SUBJECT>
+          $ globus search subject delete $INDEX_ID <SUBJECT>
 
     * In Windows:
 
-            > globus search subject delete %INDEX_ID% <SUBJECT>
+          > globus search subject delete %INDEX_ID% <SUBJECT>
 
 
 * Delete one or more entries using the `delete-by-query` command:  
-All entries that match the query will be queued for deletion.  `<query_string>` should be replaced with an appropriate string, such as `'Provider_ID:"urn:ogf:glue2:uiuc.edu:provider:64"'`.  Refer to [HPC-ED Query](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#Input-Query) for details.
+All entries that match the query will be queued for deletion.  `<query_string>` should be replaced with an appropriate string, such as `'Provider_ID:"urn:ogf:glue2:uiuc.edu:provider:64"'`.  Refer to [Globus Search Query](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Search-Metadata-(BETA)#globus-search-query) for details.
 
     * In macOS and Linux:
 
-            $ globus search delete-by-query -q <query_string> $INDEX_ID
+          $ globus search delete-by-query -q <query_string> $INDEX_ID
 
     * In Windows:
 
-            > globus search delete-by-query -q <query_string> %INDEX_ID%
+          > globus search delete-by-query -q <query_string> %INDEX_ID%
 
 
 
@@ -190,7 +190,7 @@ search_client = globus_sdk.SearchClient(authorizer = cc_authorizer)
 
 ### Prepare an Entry to Publish
 
-Each entry published in the catalog must follow the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) format. The content of an entry needs to be a Python dictionary, with the keys as HPC-ED metadata fields and the values as the content ofs the corresponding fields. Create a dictionary variable `content` for the content of an entry.
+Each entry published in the catalog must follow the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) format. The content of an entry needs to be a Python dictionary, with the keys as HPC-ED metadata fields and the values as the content of the corresponding fields. Create a dictionary variable `content` for the content of an entry.
 
 The keys of the dictionary `content` need to match the metadata fields, including capitalization. The values for each key should be in the correct format type. The section below lists the fields and contents required by HPC-ED, and provides part of an example entry content.
 
@@ -223,7 +223,7 @@ content['Duration']               = 40
 content['Rating']                 = 5.0
 ```
 
-The section below demonstrates how to make an entry. An entry is also a dictionary, which includes the fields and contents required by Globus and the content of the entry.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details.
+The section below demonstrates how to make an entry. An entry is also a dictionary, which includes the fields and contents required by Globus and the entry content.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details.
 
 Check the existing catalog subjects to verify that the new entry is not a duplicate; if uploaded, it will overwrite the existing entry.  Refer to [Searching Metadata wiki](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata) for searching for specific metadata.
 
@@ -239,24 +239,25 @@ The final step in data preparation is to indicate if you are publishing one or m
 
  * Publish one entry with `GMetaEntry`:
 
-        ```python
-        metadata = {
-        'ingest_type': 'GMetaEntry',
-        'ingest_data': entry
-        }
-        ```
+   ```python
+   metadata = {
+     'ingest_type': 'GMetaEntry',
+     'ingest_data': entry
+   }
+   ```
 
  * Publish multiple entries with `GMetaList`:  
-    If there are more than one entries, make a list of all the entries. 
-      ```python
-        entries = [entry1, entry2, entry3, ...]
-        metadata = {
-        'ingest_type': 'GMetaList',
-        'ingest_data': {
-        'gmeta': entries
-        }
-        }
-        ```
+   If there are more than one entries, make a list of all the entries. 
+   ```python
+   entries = [entry1, entry2, entry3, ...]
+   metadata = {
+     'ingest_type': 'GMetaList',
+     'ingest_data': {
+       'gmeta': entries
+     }
+   }
+   ```
+
 ### Commands to Publish
 #### Publish an Entry
 To publish, use the `ingest` function:
@@ -270,7 +271,7 @@ GlobusHTTPResponse({"acknowledged": true, "task_id": "a9cdd88e-0c77-4f42-b0dd-10
 ```
 
 #### Check Your Task
-The function `ingest` is generally performed as background tasks.  The progress of the tasks can be tracked with these functions.  There will be a `<TASK_ID>` in `res_ingest['task_id']`, or you may find your `<TASK_ID>` by viewing all tasks. You can view the progress of that specific task. 
+The function `ingest` is generally performed as background tasks.  The progress of the tasks can be tracked with these functions.  There is a `<TASK_ID>` in `res_ingest['task_id']`, or you may find your `<TASK_ID>` by viewing all tasks. You can then view the progress of that specific task. 
 
 ```python
 search_client.get_task(res_ingest['task_id'])
@@ -311,7 +312,7 @@ Once the installation is completed, check if Python is installed properly. Open 
 * In macOS and Linux:
   
        $ python --version
-       $ python3 --version  
+       $ python3 --version
   
 If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`, and you should remember to use that Python command from now on. For simplicity, these documents will use `python3` as the Python command, so substitute `python` in if needed.
 
@@ -322,22 +323,22 @@ If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`
 If Python 3 is installed, it should print out `Python 3.x.x`.
 
 ## Install Packages
-Once Python 3 is successfully installed, install the necessary packages. To publish or search metadata with Globus Command Line, install `globus-cli`. Or, to publish or search with Globus SDK with Python, install `globus-sdk`. You may also want `globus-cli` in case the index ID of your catalog is unknown. Replace `<PACKAGE_NAME>` with a package to install. Then confirm `<PACKAGE_NAME>` is installed with the second command. If a package is not installed, a warning is shown.
+Once Python 3 is successfully installed, install the necessary packages. To publish or search with Globus Command Line, install `globus-cli`. Or, to publish or search with Globus SDK with Python, install `globus-sdk`. You may also want `globus-cli` in case the index ID of your catalog is unknown. Replace `<PACKAGE_NAME>` with a package to install. Then confirm `<PACKAGE_NAME>` is installed with the second command. If a package is not installed, a warning is shown.
 
 Note: there are additional steps for Windows users using Globus Command Line at the end. 
 
   * In macOS and Linux:
 
-        $ python3 -m pip install <PACKAGE_NAME>  
+        $ python3 -m pip install <PACKAGE_NAME>
         $ python3 -m pip show <PACKAGE_NAME>
  
   * In Windows:
 
-        > py -3 -m pip install <PACKAGE_NAME>  
+        > py -3 -m pip install <PACKAGE_NAME>
         > py -3 -m pip show <PACKAGE_NAME>
 
   * **Extra Steps for Windows with Globus CLI**:  
-  A PATH variable should be set after installing `globus-cli` package so that typing `globus` in the Command Prompt directly launches the Globus CLI. Without a PATH variable, using Globus CLI requires you to type out the entire path to `globus.exe`. Type the following to see where `globus-cli` is:
+  A PATH variable should be set after installing `globus-cli` package so that typing `globus` in the Command Prompt directly launches Globus CLI. Without a PATH variable, using Globus CLI requires you to type out the entire path to `globus.exe`. Type the following to see where `globus-cli` is:
 
         > py -3 -m pip show globus-cli
 
@@ -354,6 +355,6 @@ Note: there are additional steps for Windows users using Globus Command Line at 
         Requires: click, cryptography, globus-sdk, jmespath, packaging, requests
         Required-by:
 
-    To set the PATH variable, take the `Location` string, replace `site-packages` with `Scripts`, and then use `setx PATH`. Reference the example below. Restart Command Prompt and type `globus` to confirm PATH set up. A list of commands will be displayed if the set up is successful. 
+    To set a PATH variable, take the `Location` string, replace `site-packages` with `Scripts`, and then use `setx PATH`. Reference the example below. Restart Command Prompt and type `globus` to confirm PATH set up. A list of commands will be displayed if set up is successful. 
 
         setx PATH "%PATH%;C:\Users\me\AppData\Roaming\Python\Python311\Scripts"
