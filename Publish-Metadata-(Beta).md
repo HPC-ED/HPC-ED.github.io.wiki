@@ -2,16 +2,15 @@
 
 Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog.  To obtain these, send an email to hpc-ed-train@gmail.com identifying which institution you will be publishing training metadata for.  During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.  
 
-Python 3 and Python packages (`globus-cli` or `globus-sdk`) must be installed to publish.  [Detailed instructions](#reference-install-python-3-on-macos-or-linux) are included below for reference.
+Python 3 and Python packages (`globus-cli` or `globus-sdk`) must be installed to publish.  [Detailed instructions](#reference) are included below for reference.
 
-We will often use these terms to refer to Globus terms:
-| Local Term         | Globus Term      |
+Depending on context, these documents may be using the generic term or the globus term command for a given action.
+| Generic Term       | Globus Command   |
 |--------------------|------------------|
 | catalog            | index            |
 | search, discover   | search           |
 | publish, share     | ingest           |
 | publisher          | provider         |
-
 
 # Publishing Formats
 
@@ -88,11 +87,12 @@ To publish from the command line, use Globus CLI. You will need
             > set INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
 
 
-### Commands used to Publish
+### Prepare a JSON File to Publish
 
 First prepare a JSON file as described earlier in [Publishing Formats](#publishing-formats).  <FILE_NAME> will be used for this file in the example below.   Before running the example commands below, it can be helpful to test your JSON file for syntax errors with a simple tool e.g. <https://jsonlint.com/>.
 
-#### Publish using the `ingest` command
+### Commands to Publish
+#### Publish Using the `ingest` Command
 
 * In macOS and Linux:
 
@@ -103,7 +103,7 @@ First prepare a JSON file as described earlier in [Publishing Formats](#publishi
         > globus search ingest %INDEX_ID% <FILE_NAME>
 
 
-#### Check your task
+#### Check Your Task
 
 The commands shown in these examples are generally performed as background tasks.  The progress of the tasks can be tracked with these commands.  There will be a `<TASK_ID>` in the output after issuing one of the commands, or you may find your `<TASK_ID>` by viewing all tasks. You can view the progress of that task. 
 
@@ -116,7 +116,7 @@ The commands shown in these examples are generally performed as background tasks
         globus search task show <TASK_ID>
 
 
-#### Check your entries
+#### Check Your Entries
 
 After using `ingest` to add a resource to the catalog, then checking that the task has been completed, you can also check the entry by using [ACCESS Operation Search Pilot Portal](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#search-on-the-access-operation-search-pilot-portal) or [search using the Globus CLI](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#search-using-the-globus-cli).  An example below shows how to search for a `<SUBJECT>` in the catalog. `<SUBJECT>` should be replaced with an appropriate string, such as `"urn:ogf:glue2:uiuc.edu:resource:84600"`.
 
@@ -129,11 +129,11 @@ After using `ingest` to add a resource to the catalog, then checking that the ta
         > globus search subject show %INDEX_ID% <SUBJECT>
 
 
-#### Update an entry
+#### Update an Entry
 
 The "Subject" field in your JSON file contains the unique ID for each published entry.  If you publish an entry with a Subject that already exists in the index, that entry will be replaced with the new entry.
 
-#### Remove one or more entries
+#### Remove One or More Entries
 
 * Delete one entry using the `subject delete` command:  
 `<SUBJECT>` should be replaced with an appropriate string, such as `"urn:ogf:glue2:uiuc.edu:resource:84600"`.
@@ -163,11 +163,12 @@ All entries that match the query will be queued for deletion.  `<query_string>` 
 
 # Publish with Globus SDK
 
-HPC-ED metadata can also be published using Python.  While metadata can be stored in a JSON file and be published with Globus CLI, Globus SDK for Python allows publishing metadata that are stored as Python dictionaries.  With this method, you may load data from any file, convert into appropriate Python dictionaries, and publish to HPC-ED.  Refer to the [Python documentation](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) to learn more about dictionaries.
+HPC-ED metadata can also be published using Python.  While metadata can be described in a JSON file and be published with Globus CLI, Globus SDK for Python allows publishing metadata that are formatted as Python dictionaries.  With this method, you may load data from any file, convert into appropriate Python dictionaries, and publish to HPC-ED.  Refer to the [Python documentation](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) to learn more about dictionaries.
 
 ### Environment Setup
 
-To publish, import package `globus-sdk` and assign some variables with credentials, Provider ID, and Index ID.  If you do not have an Index ID, follow the first four steps in [Environment setup](#environment-setup) and obtain an Index ID you have permission for.  You do not need to continue after getting the Index ID.  To protect your credentials, never put this information on GitHub or other public locations. 
+To publish, import package globus-sdk and assign the required variables.  If you do not have an `INDEX_ID`, follow the first four steps in [Environment setup](#environment-setup) and obtain an `INDEX_ID` you have permission for.  You do not need to continue after getting the `INDEX_ID`.  To protect your credentials, never put this information on GitHub or other public locations. 
+
 
 ```python
 import globus_sdk
@@ -187,86 +188,89 @@ cc_authorizer = globus_sdk.ClientCredentialsAuthorizer(confidential_client, SCOP
 search_client = globus_sdk.SearchClient(authorizer = cc_authorizer)
 ```
 
-### Make an entry
+### Prepare an Entry to Publish
 
-Each entry to be published in the catalog must follow the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) format. The keys of the dictionary need to match the metadata fields, including capitalization. The values for each key should be in the corresponding format type. The section below lists the fields and contents required by HPC-ED, and provides an example entry.
+Each entry published in the catalog must follow the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) format. The content of an entry needs to be a Python dictionary, with the keys as HPC-ED metadata fields and the values as the content ofs the corresponding fields. Create a dictionary variable `content` for the content of an entry.
+
+The keys of the dictionary `content` need to match the metadata fields, including capitalization. The values for each key should be in the correct format type. The section below lists the fields and contents required by HPC-ED, and provides part of an example entry content.
 
 Note: Use `None` for `null` if needed.
 
 ```python
-entry_content = {}
-entry_content['Title']             = "Xeon Scalable Processors"
-entry_content['URL']               = "https://cvw.cac.cornell.edu/clusterarch/xeon/index"
-entry_content['Resource_URL_Type'] = "URL"
-entry_content['Language']          = "en"
-entry_content['Cost']              = None
-entry_content['Provider_ID']       = PROVIDER_ID
+content = {}
+content['Title']             = "Xeon Scalable Processors"
+content['URL']               = "https://cvw.cac.cornell.edu/clusterarch/xeon/index"
+content['Resource_URL_Type'] = "URL"
+content['Language']          = "en"
+content['Cost']              = None
+content['Provider_ID']       = PROVIDER_ID
 ```
 
-The section below lists the fields and content that are optional to HPC-ED but are useful for searching, and provides an example entry. As described in [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-suggested-by-hpc-ed-optional), some fields can be lists of text, such as `Authors` and `Keywords`. 
+The section below lists the fields and content that are optional to HPC-ED but are useful for searching, and provides part of an example entry content. As described in [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-suggested-by-hpc-ed-optional), some fields can be lists of text, such as `Authors` and `Keywords`. 
 
 ```python
-entry_content['Abstract']               = "Intel Xeon Scalable Processors, ..."
-entry_content['Authors']                = ["Chris Myers", "Steve Lantz"]
-entry_content['Expertise_Level']        = "Intermediate"
-entry_content['Keywords']               = ["cluster", "hpc-cluster-architecture"]
-entry_content['Learning_Outcome']       = "Understand"
-entry_content['Learning_Resource_Type'] = "supporting document"
-entry_content['License']                = None
-entry_content['Target_Group']           = "Researchers"
-entry_content['Version_Date']           = "2024-04-01T00:00:00-05:00"
-entry_content['Start_Datetime']         = "2021-02-01T00:00:00-05:00"
-entry_content['Duration']               = 40
-entry_content['Rating']                 = 5.0
+content['Abstract']               = "Intel Xeon Scalable Processors, ..."
+content['Authors']                = ["Chris Myers", "Steve Lantz"]
+content['Expertise_Level']        = "Intermediate"
+content['Keywords']               = ["cluster", "hpc-cluster-architecture"]
+content['Learning_Outcome']       = "Understand"
+content['Learning_Resource_Type'] = "supporting document"
+content['License']                = None
+content['Target_Group']           = "Researchers"
+content['Version_Date']           = "2024-04-01T00:00:00-05:00"
+content['Start_Datetime']         = "2021-02-01T00:00:00-05:00"
+content['Duration']               = 40
+content['Rating']                 = 5.0
 ```
 
-The section below demonstrates how to include fields and contents required by Globus.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details. Note that `id` should be `None` instead of `'std'`. 
+The section below demonstrates how to make an entry. An entry is also a dictionary, which includes the fields and contents required by Globus and the content of the entry.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details.
 
-It is recommended to search through the existing subjects and verify this entry does not exist in the catalog already.  Refer to [Searching Metadata wiki](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata) for searching for specific metadata.
+Check the existing catalog subjects to verify that the new entry is not a duplicate; if uploaded, it will overwrite the existing entry.  Refer to [Searching Metadata wiki](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata) for searching for specific metadata.
 
 ```python
 entry = {}
 entry['subject']    = PROVIDER_ID + ':' + "clusterarchXeon001"
-entry['id']         = None
+entry['id']         = 'std'
 entry['visible_to'] = ['public']
-entry['content']    = entry_content
+entry['content']    = content
 ```
 
-The final step of the data preparation is to indicate if you are publishing one or multiple entries.
+The final step in data preparation is to indicate if you are publishing one or multiple entries.
 
  * Publish one entry with `GMetaEntry`:
 
-```python
-metadata = {
- 'ingest_type': 'GMetaEntry',
- 'ingest_data': entry
-}
-```
+        ```python
+        metadata = {
+        'ingest_type': 'GMetaEntry',
+        'ingest_data': entry
+        }
+        ```
 
  * Publish multiple entries with `GMetaList`:  
-   * Create a list of all the entries first.  
-```python
-entries = [entry1, entry2, entry3, ...]
-metadata = {
-  'ingest_type': 'GMetaList',
-  'ingest_data': {
-    'gmeta': entries
-  }
-}
-```
-
-### Publish an entry
+    If there are more than one entries, make a list of all the entries. 
+      ```python
+        entries = [entry1, entry2, entry3, ...]
+        metadata = {
+        'ingest_type': 'GMetaList',
+        'ingest_data': {
+        'gmeta': entries
+        }
+        }
+        ```
+### Commands to Publish
+#### Publish an Entry
 To publish, use the `ingest` function:
 ```python
 res_ingest = search_client.ingest(INDEX_ID, metadata)
 ```
 `res_ingest` contains information about the publishing status, such as the acknowledgment from Globus and the task ID. A successful `ingest` returns a `res_ingest` that looks similar to below:
 ```python
+>>> res_ingest
 GlobusHTTPResponse({"acknowledged": true, "task_id": "a9cdd88e-0c77-4f42-b0dd-1027378f7a03", "success": true, "num_documents_ingested": 0})
 ```
 
-### Check your task
-The function shown in publish is generally performed as background tasks.  The progress of the tasks can be tracked with these functions.  There will be a `<TASK_ID>` in `res_ingest['task_id']`, or you may find your `<TASK_ID>` by viewing all tasks. You can view the progress of that specific task. 
+#### Check Your Task
+The function `ingest` is generally performed as background tasks.  The progress of the tasks can be tracked with these functions.  There will be a `<TASK_ID>` in `res_ingest['task_id']`, or you may find your `<TASK_ID>` by viewing all tasks. You can view the progress of that specific task. 
 
 ```python
 search_client.get_task(res_ingest['task_id'])
@@ -278,26 +282,27 @@ for task in task_list["tasks"]:
     search_client.get_task(task["task_id"])
 ```
 
-### Update an entry
-If you publish an entry with a Subject that already exists in the index, the existing entry will be replaced with the new entry.  Update the content of the `entry` dictionary, confirm the changes by, then `ingest` to update.
+#### Update an Entry
+If you publish an entry with a Subject that already exists in the index, the existing entry will be replaced with the new entry.  Update the content of the `entry` dictionary and `ingest` to update.
 
 
-### Remove one or more entries
+#### Remove an Entry
 To delete one entry, obtain the subject of the entry and run `delete_subject`. There is a `<TASK_ID>` in `res_delete['task_id']` to view the progress of deletion.
 ```python
 res_delete = search_client.delete_subject(INDEX_ID, subject)
 ```
 A successful `delete_subject` returns a `res_delete` that looks similar to below:
 ```python
+>>> res_delete
 GlobusHTTPResponse({"acknowledged": true, "task_id": "91260ef3-2c72-442d-a664-6f814db9ddd9", "removed": true})
 ```
 
 
-### Python example
+### Python Example
 Here is an [example](https://github.com/HPC-ED/hpc-ed-publishing-example-1) for publishing and replacing all the metadata for a single publisher (provider). This example assumes the input includes all your metadata for your organization. It first retrieves all your existing published metadata, then publishes all input metadata, and finally deletes entries you had previously published but were not in your input.
 
-
-### Reference: Install Python
+# Reference
+## Install Python
  
 To publish or search metadata with Globus CLI or Globus SDK for Python, Python 3 is required. You may download the newest version of Python (Python 3.12.4 as of June 2024) [here](https://www.python.org/downloads/).
 
@@ -308,7 +313,7 @@ Once the installation is completed, check if Python is installed properly. Open 
        $ python --version
        $ python3 --version  
   
-If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`, and you should remember to use that Python command from now on. For simplicity, this wiki page will use `python3` as the Python command, so substitute `python` in if needed.
+If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`, and you should remember to use that Python command from now on. For simplicity, these documents will use `python3` as the Python command, so substitute `python` in if needed.
 
 *  In Windows:  
 
@@ -316,7 +321,7 @@ If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`
     
 If Python 3 is installed, it should print out `Python 3.x.x`.
 
-### Reference: Install Packages
+## Install Packages
 Once Python 3 is successfully installed, install the necessary packages. To publish or search metadata with Globus Command Line, install `globus-cli`. Or, to publish or search with Globus SDK with Python, install `globus-sdk`. You may also want `globus-cli` in case the index ID of your catalog is unknown. Replace `<PACKAGE_NAME>` with a package to install. Then confirm `<PACKAGE_NAME>` is installed with the second command. If a package is not installed, a warning is shown.
 
 Note: there are additional steps for Windows users using Globus Command Line at the end. 
