@@ -14,15 +14,7 @@ Prepare a JSON document that describes the resource you want to publish to the H
     * To publish a *single entry* ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
     * To publish *multiple entries* ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
 
-
 # Publish from the Command Line
-
-To publish from the command line, use Globus CLI. You will need  
-
-
-### Environment Setup
-
-1. Download Python and Globus CLI.
 
 1. Define environment variables with the Client_ID and Client_Secret as described in the prerequisites section.
      * In macOS and Linux:  
@@ -56,11 +48,6 @@ To publish from the command line, use Globus CLI. You will need
    * In Windows:
 
             > set INDEX_ID=0e8be9d5-99d7-4641-ae43-f72b40bb8a5c
-
-
-### Commands used to Publish
-
-First prepare a JSON file as described earlier in [Publishing Formats](#publishing-formats).  <FILE_NAME> will be used for this file in the example below.   Before running the example commands below, it can be helpful to test your JSON file for syntax errors with a simple tool e.g. <https://jsonlint.com/>.
 
 #### Publish using the `ingest` command
 
