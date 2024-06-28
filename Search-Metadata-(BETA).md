@@ -12,13 +12,13 @@ There are five tools or methods to search and display HPC-ED metadata:
 
 NOTE: The Globus CLI, Python SDK, and Javascript SDK all use the Globus API. Globus API documentation includes information useful when using any of the software tools.
 
-# Query and GSearchResult
+# Globus Search Query and Globus Response
 
 After a successful Globus search, a `GSearchResult` is returned by the API. `GSearchResult` is a JSON formatted object or text that displays the metadata of the search query and the entries discovered from the catalog. 
 
 
-## Query
-Globus search uses the Query API to query data from the selected catalog. Globus will take both Get Query (Simple search query) and Post Query (Complex search query). Refer to [Globus API](https://docs.globus.org/api/search/query/#api_methods) for detailed usage cases. For HPC-ED, the query introduced in this wiki page is Get Query.
+## Globus Search Query
+Globus search uses the Query API to query data from the selected catalog. Globus will take both Get Query (Simple search query) and Post Query (Complex search query). Refer to [Globus API](https://docs.globus.org/api/search/query/#api_methods) for detailed usage cases. For HPC-ED, the query introduced in this wiki page is simple search query.
 
 1. Basic query 
 
@@ -57,7 +57,7 @@ The `offset` parameter is used to specify the starting position for metadata dis
 For example, if a query discovers 29 entries, running 3 commands with offsets of 0, 10, and 20 should retrieve all the entries.
  
 
-## Response: GSearchResult
+## Globus Response
 After a successful Globus search, a response in the form of GSearchResult schema is returned by the API. A GSearchResult schema is a JSON formatted text or Object (in Python) that contains details about the search itself and if discovered, possibly some responses in the GMetaResults schema format, which holds one HPC-ED Metadata entry and its subject. Refer to [GSearchResult schema](https://docs.globus.org/api/search/reference/get_query/#gsearchresult) and [GMetaResult schema](https://docs.globus.org/api/search/reference/get_query/#gmetaresult) for details. 
 
 Below is an example GSearchResult returned from Globus CLI. 
