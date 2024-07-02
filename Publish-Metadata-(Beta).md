@@ -247,7 +247,7 @@ The final step in data preparation is to indicate if you are publishing one or m
    ```
 
  * Publish multiple entries with `GMetaList`:  
-   If there are more than one entries, make a list of all the entries. 
+   If there are more than one entry, make a list of all the entries. 
    ```python
    entries = [entry1, entry2, entry3, ...]
    metadata = {
