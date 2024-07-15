@@ -10,7 +10,6 @@ Depending on context, these documents may be using the generic term or the globu
 | catalog            | index            |
 | search, discover   | search           |
 | publish, share     | ingest           |
-| publisher          | provider         |
 
 # Publishing Formats
 
@@ -29,10 +28,27 @@ A JSON document is used to publish information on resources and events to the HP
           }
       }
 
+An minimalist JSON document may look like this:
+      
+      {
+          "subject": "urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898:localid_456",
+          "visible_to": ["public"],
+          "id": "std",
+          "content": {
+            "Title": "C++ Essential Training for Career Changers GMetaEntry",
+            "URL": "https://www.lynda.com/C-tutorials/C-Essential-Training-Career-Changers/572157-2.html",
+            "Resource_URL_Type": "URL",
+            "Language": "en",
+            "Cost": null,
+            "Provider_ID": "urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898"
+          }
+      }
+
+
 Globus Search ingest (`Gingest`) documents have two formats per [GIngest documentation](https://docs.globus.org/api/search/ingest/#gingest):
 
-* GMetaEntry format to publish a *single entry* ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetaentry.json))
-* GMetaList format to publish *multiple entries* ([Example](https://github.com/HPC-ED/HPC-ED_Catalog-Definition/blob/main/data/example1_gmetalist.json))
+* GMetaEntry format to publish a *single entry* ([Example](https://raw.githubusercontent.com/HPC-ED/HPC-ED_Catalog-Definition/main/data/example1_gmetaentry.json))
+* GMetaList format to publish *multiple entries* ([Example](https://raw.githubusercontent.com/HPC-ED/HPC-ED_Catalog-Definition/main/data/example1_gmetalist.json))
 
 
 # Publishing Tools and Methods
@@ -163,7 +179,7 @@ All entries that match the query will be queued for deletion.  `<query_string>` 
 
 # Publish with Globus SDK
 
-HPC-ED metadata can also be published using Python.  While metadata can be described in a JSON file and be published with Globus CLI, Globus SDK for Python allows publishing metadata that are formatted as Python dictionaries.  With this method, you may load data from any file, convert into appropriate Python dictionaries, and publish to HPC-ED.  Refer to the [Python documentation](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) to learn more about dictionaries.
+HPC-ED metadata can also be published using Python.  While metadata can be described in a JSON file and be published with Globus CLI, Globus SDK for Python allows publishing metadata that are formatted as Python dictionaries.  With this method, you may load data from any file, convert into appropriate Python dictionaries, and publish to HPC-ED.  Refer to the [Python documentation](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) to learn more about dictionaries.  See [here](https://github.com/HPC-ED/ExampleCode/blob/main/HPC-ED_Publish_Example.py) for the full file of the Python example below. 
 
 ### Environment Setup
 
@@ -198,8 +214,8 @@ Note: Use `None` for `null` if needed.
 
 ```python
 content = {}
-content['Title']             = "Xeon Scalable Processors"
-content['URL']               = "https://cvw.cac.cornell.edu/clusterarch/xeon/index"
+content['Title']             = "Introduction to Advanced Cluster Architectures"
+content['URL']               = "https://cvw.cac.cornell.edu/clusterarch"
 content['Resource_URL_Type'] = "URL"
 content['Language']          = "en"
 content['Cost']              = None
@@ -209,18 +225,18 @@ content['Provider_ID']       = PROVIDER_ID
 The section below lists the fields and content that are optional to HPC-ED but are useful for searching, and provides part of an example entry content. As described in [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-suggested-by-hpc-ed-optional), some fields can be lists of text, such as `Authors` and `Keywords`. 
 
 ```python
-content['Abstract']               = "Intel Xeon Scalable Processors, ..."
+content['Abstract']               = "Advanced clusters for High Performance ..."
 content['Authors']                = ["Chris Myers", "Steve Lantz"]
-content['Expertise_Level']        = "Intermediate"
-content['Keywords']               = ["cluster", "hpc-cluster-architecture"]
-content['Learning_Outcome']       = "Understand"
-content['Learning_Resource_Type'] = "supporting document"
+content['Expertise_Level']        = None
+content['Keywords']               = ['processors', 'compiler', 'memory', 'scalability', 'optimization', 'OpenMP', 'Intel Xeon', 'MPI']
+content['Learning_Outcome']       = None
+content['Learning_Resource_Type'] = "asynchronous online training"
 content['License']                = None
 content['Target_Group']           = "Researchers"
-content['Version_Date']           = "2024-04-01T00:00:00-05:00"
-content['Start_Datetime']         = "2021-02-01T00:00:00-05:00"
-content['Duration']               = 40
-content['Rating']                 = 5.0
+content['Version_Date']           = "2022-01"
+content['Start_Datetime']         = "2022-01"
+content['Duration']               = 60
+content['Rating']                 = None
 ```
 
 The section below demonstrates how to make an entry. An entry is also a dictionary, which includes the fields and contents required by Globus and the entry content.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details.
@@ -229,7 +245,7 @@ Check the existing catalog subjects to verify that the new entry is not a duplic
 
 ```python
 entry = {}
-entry['subject']    = PROVIDER_ID + ':' + "clusterarchXeon001"
+entry['subject']    = PROVIDER_ID + ':' + "CVW:clusterarch"
 entry['id']         = 'std'
 entry['visible_to'] = ['public']
 entry['content']    = content
@@ -247,7 +263,7 @@ The final step in data preparation is to indicate if you are publishing one or m
    ```
 
  * Publish multiple entries with `GMetaList`:  
-   If there are more than one entry, make a list of all the entries. 
+   If there is more than one entry, make a list of all the entries. 
    ```python
    entries = [entry1, entry2, entry3, ...]
    metadata = {
@@ -281,6 +297,13 @@ Or look up all the tasks with `get_task_list`:
 task_list = search_client.get_task_list(INDEX_ID)
 for task in task_list["tasks"]:
     search_client.get_task(task["task_id"])
+```
+
+#### Search an Entry by Subject
+To search if an entry exists, use `get_subject` function to search for the subject in the catalog. Below, the example code searches for the entry that was just published. If an entry with the subject exists, then the return contains the metadata of the entry. Otherwise, a SearchAPIError is returned.
+
+```python
+search_client.get_subject(INDEX_ID, entry['subject'])
 ```
 
 #### Update an Entry
@@ -358,3 +381,4 @@ Note: there are additional steps for Windows users using Globus Command Line at 
     To set a PATH variable, take the `Location` string, replace `site-packages` with `Scripts`, and then use `setx PATH`. Reference the example below. Restart Command Prompt and type `globus` to confirm PATH set up. A list of commands will be displayed if set up is successful. 
 
         setx PATH "%PATH%;C:\Users\me\AppData\Roaming\Python\Python311\Scripts"
+
