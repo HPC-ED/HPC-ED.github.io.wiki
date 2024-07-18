@@ -328,7 +328,7 @@ Here is an [example](https://github.com/HPC-ED/hpc-ed-publishing-example-1) for 
 # Reference
 ## Install Python
  
-To publish or search metadata with Globus CLI or Globus SDK for Python, Python 3 is required. You may download the newest version of Python (Python 3.12.4 as of June 2024) [here](https://www.python.org/downloads/).
+To publish or search metadata with Globus CLI or Globus SDK for Python, Python 3 (>=3.7) is required. You may download the newest version of Python (Python 3.12.4 as of June 2024) [here](https://www.python.org/downloads/).
 
 Once the installation is completed, check if Python is installed properly. Open a Terminal (macOS and Linux) or Command Prompt (Windows), and type the following:
 
@@ -337,7 +337,7 @@ Once the installation is completed, check if Python is installed properly. Open 
        $ python --version
        $ python3 --version
   
-If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`, and you should remember to use that Python command from now on. For simplicity, these documents will use `python3` as the Python command, so substitute `python` in if needed.
+If Python 3 is installed, at least one of the commands prints out `Python 3.x.x`; you should remember to use that Python command from now on. For simplicity, these documents will use `python3` as the Python command, so substitute `python` in if needed.
 
 *  In Windows:  
 
@@ -361,24 +361,24 @@ Note: there are additional steps for Windows users using Globus Command Line at 
         > py -3 -m pip show <PACKAGE_NAME>
 
 ## Windows: Extra Steps for Globus CLI:  
-  A PATH variable should be set after installing `globus-cli` package so that typing `globus` in the Command Prompt directly launches Globus CLI. Without a PATH variable, using Globus CLI requires you to type out the entire path to `globus.exe`. Type the following to see where `globus-cli` is:
+A PATH variable should be set after installing `globus-cli` package so that typing `globus` in Command Prompt directly launches Globus CLI. Without a PATH variable, using Globus CLI requires you to type out the entire path to `globus.exe`. Type the following to see where `globus-cli` is:
+   
+    > py -3 -m pip show globus-cli
+   
+This should bring up a message similar to:
 
-        > py -3 -m pip show globus-cli
+    Name: globus-cli
+    Version: 3.28.3
+    Summary: Globus CLI
+    Home-page:
+    Author:
+    Author-email: Stephen Rosen <sirosen@globus.org>
+    License:
+    Location: C:\Users\me\AppData\Roaming\Python\Python311\site-packages
+    Requires: click, cryptography, globus-sdk, jmespath, packaging, requests
+    Required-by:
 
-    This should bring up a message like below.
 
-        Name: globus-cli
-        Version: 3.28.3
-        Summary: Globus CLI
-        Home-page:
-        Author:
-        Author-email: Stephen Rosen <sirosen@globus.org>
-        License:
-        Location: C:\Users\me\AppData\Roaming\Python\Python311\site-packages
-        Requires: click, cryptography, globus-sdk, jmespath, packaging, requests
-        Required-by:
+To set the PATH variable, take the `Location` string, replace `site-packages` with `Scripts`, and then use `setx PATH`. Reference the example below. Restart Command Prompt and enter `globus` to confirm the PATH is set up properly. A list of commands will be displayed if set up is successful. 
 
-    To set a PATH variable, take the `Location` string, replace `site-packages` with `Scripts`, and then use `setx PATH`. Reference the example below. Restart Command Prompt and type `globus` to confirm PATH set up. A list of commands will be displayed if set up is successful. 
-
-        setx PATH "%PATH%;C:\Users\me\AppData\Roaming\Python\Python311\Scripts"
-
+    setx PATH "%PATH%;C:\Users\me\AppData\Roaming\Python\Python311\Scripts"
