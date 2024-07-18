@@ -360,7 +360,7 @@ Note: there are additional steps for Windows users using Globus Command Line at 
         > py -3 -m pip install <PACKAGE_NAME>
         > py -3 -m pip show <PACKAGE_NAME>
 
-  * **Extra Steps for Windows with Globus CLI**:  
+## Windows: Extra Steps for Globus CLI:  
   A PATH variable should be set after installing `globus-cli` package so that typing `globus` in the Command Prompt directly launches Globus CLI. Without a PATH variable, using Globus CLI requires you to type out the entire path to `globus.exe`. Type the following to see where `globus-cli` is:
 
         > py -3 -m pip show globus-cli
