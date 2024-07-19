@@ -28,7 +28,7 @@ A JSON document is used to publish information on resources and events to the HP
           }
       }
 
-An minimalist JSON document may look like this:
+A minimalist JSON document may look like this:
       
       {
           "subject": "urn:ogf.org:glue2:access-ci.org:resource:cider:infrastructure.organizations:898:localid_456",
@@ -121,7 +121,7 @@ First prepare a JSON file as described earlier in [Publishing Formats](#publishi
 
 #### Check Your Task
 
-The commands shown in these examples are generally performed as background tasks.  The progress of the tasks can be tracked with these commands.  There is a `<TASK_ID>` in the output after issuing one of the commands, or you may find your `<TASK_ID>` by viewing all tasks. You can then view the progress of that task. 
+The commands shown in these examples are generally performed as background tasks, and there is a <TASK_ID> in the output after issuing these commands. Alternatively, you may find your <TASK_ID> by viewing all tasks. The progress of these tasks can be tracked with the commands below.
 
 * To view all tasks:
 
@@ -134,7 +134,7 @@ The commands shown in these examples are generally performed as background tasks
 
 #### Check Your Entries
 
-After using `ingest` to add a resource to the catalog, then checking that the task has been completed, you can also check the entry by using [ACCESS Operation Search Pilot Portal](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#search-on-the-access-operation-search-pilot-portal) or [search using the Globus CLI](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#search-using-the-globus-cli).  An example below shows how to search for a `<SUBJECT>` in the catalog. `<SUBJECT>` should be replaced with an appropriate string, such as `"urn:ogf:glue2:uiuc.edu:resource:84600"`.
+After using `ingest` to add a resource to the catalog and checking that the task has been completed, you can also check the entry by using [ACCESS Operation Search Pilot Portal](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#search-on-the-access-operation-search-pilot-portal) or [search using the Globus CLI](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata#search-using-the-globus-cli).  An example below shows how to search for a `<SUBJECT>` in the catalog. `<SUBJECT>` should be replaced with an appropriate string, such as `"urn:ogf:glue2:uiuc.edu:resource:84600"`.
 
 * In macOS and Linux:
 
@@ -147,7 +147,7 @@ After using `ingest` to add a resource to the catalog, then checking that the ta
 
 #### Update an Entry
 
-The "Subject" field in your JSON file contains the unique ID for each published entry.  If you publish an entry with a Subject that already exists in the index, that entry will be replaced with the new entry.
+The `Subject` field in your JSON file contains the unique ID for each published entry.  If you publish an entry with a Subject that already exists in the index, that entry will be replaced with the new entry.
 
 #### Remove One or More Entries
 
@@ -179,7 +179,7 @@ All entries that match the query will be queued for deletion.  `<query_string>` 
 
 # Publish with Globus SDK
 
-HPC-ED metadata can also be published using Python.  While metadata can be described in a JSON file and be published with Globus CLI, Globus SDK for Python allows publishing metadata that are formatted as Python dictionaries.  With this method, you may load data from any file, convert into appropriate Python dictionaries, and publish to HPC-ED.  Refer to the [Python documentation](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) to learn more about dictionaries.  See [here](https://github.com/HPC-ED/ExampleCode/blob/main/HPC-ED_Publish_Example.py) for the full file of the Python example below. 
+HPC-ED metadata can also be published using Python.  While metadata can be described in a JSON file and be published with Globus CLI, Globus SDK for Python allows publishing metadata that are formatted as Python dictionaries.  With this method, you may load data from any file, convert into appropriate Python dictionaries, and publish to HPC-ED.  Refer to the [Python documentation](https://docs.python.org/3/tutorial/datastructures.html#dictionaries) to learn more about dictionaries.  See [here](https://raw.githubusercontent.com/HPC-ED/PEARC-Tutorial-2024/main/HPC-ED_Publish_Example.py) for the full file of the Python example below. 
 
 ### Environment Setup
 
@@ -208,7 +208,7 @@ search_client = globus_sdk.SearchClient(authorizer = cc_authorizer)
 
 Each entry published in the catalog must follow the [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description) format. The content of an entry needs to be a Python dictionary, with the keys as HPC-ED metadata fields and the values as the content of the corresponding fields. Create a dictionary variable `content` for the content of an entry.
 
-The keys of the dictionary `content` need to match the metadata fields, including capitalization. The values for each key should be in the correct format type. The section below lists the fields and contents required by HPC-ED, and provides part of an example entry content.
+The keys of the dictionary `content` need to match the metadata fields, including capitalization. The values for each key should be in the correct format type. The section below lists the fields required by HPC-ED, and provides part of an example entry content.
 
 Note: Use `None` for `null` if needed.
 
@@ -222,7 +222,7 @@ content['Cost']              = None
 content['Provider_ID']       = PROVIDER_ID
 ```
 
-The section below lists the fields and content that are optional to HPC-ED but are useful for searching, and provides part of an example entry content. As described in [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-suggested-by-hpc-ed-optional), some fields can be lists of text, such as `Authors` and `Keywords`. 
+The section below lists the fields that are optional to HPC-ED but are useful for searching, and provides part of an example entry content. As described in [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-suggested-by-hpc-ed-optional), some fields can be lists of text, such as `Authors` and `Keywords`. 
 
 ```python
 content['Abstract']               = "Advanced clusters for High Performance ..."
@@ -239,9 +239,9 @@ content['Duration']               = 60
 content['Rating']                 = None
 ```
 
-The section below demonstrates how to make an entry. An entry is also a dictionary, which includes the fields and contents required by Globus and the entry content.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details.
+The section below demonstrates how to make an entry. An entry is also a dictionary, which includes the fields required by Globus and the entry content.  Refer to [HPC-ED Metadata Description](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description#fields-required-by-globus) for details.
 
-Check the existing catalog subjects to verify that the new entry is not a duplicate; if uploaded, it will overwrite the existing entry.  Refer to [Searching Metadata wiki](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Searching-Metadata) for searching for specific metadata.
+Check the existing catalog subjects to verify that the new entry is not a duplicate; if uploaded, it will overwrite the existing entry.  Refer to [Searching Metadata wiki](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Search-Metadata-(BETA)) for searching for specific metadata.
 
 ```python
 entry = {}
@@ -251,9 +251,9 @@ entry['visible_to'] = ['public']
 entry['content']    = content
 ```
 
-The final step in data preparation is to indicate if you are publishing one or multiple entries.
+The final step in data preparation is to indicate to Globus if you intend to publish a single entry or multiple entries.
 
- * Publish one entry with `GMetaEntry`:
+ * Publish a single entry with `GMetaEntry`:
 
    ```python
    metadata = {
@@ -263,7 +263,7 @@ The final step in data preparation is to indicate if you are publishing one or m
    ```
 
  * Publish multiple entries with `GMetaList`:  
-   If there is more than one entry, make a list of all the entries. 
+   First, make a list of all the entries. 
    ```python
    entries = [entry1, entry2, entry3, ...]
    metadata = {
@@ -287,7 +287,7 @@ GlobusHTTPResponse({"acknowledged": true, "task_id": "a9cdd88e-0c77-4f42-b0dd-10
 ```
 
 #### Check Your Task
-The function `ingest` is generally performed as background tasks.  The progress of the tasks can be tracked with these functions.  There is a `<TASK_ID>` in `res_ingest['task_id']`, or you may find your `<TASK_ID>` by viewing all tasks. You can then view the progress of that specific task. 
+The function `ingest` is generally performed as background tasks, and there is a `<TASK_ID>` in `res_ingest['task_id']` that can be used to track the progress. Alternatively, you may find your `<TASK_ID>` by viewing all tasks. View the progress of that specific task by doing the following:
 
 ```python
 search_client.get_task(res_ingest['task_id'])
@@ -300,7 +300,7 @@ for task in task_list["tasks"]:
 ```
 
 #### Search an Entry by Subject
-To search if an entry exists, use `get_subject` function to search for the subject in the catalog. Below, the example code searches for the entry that was just published. If an entry with the subject exists, then the return contains the metadata of the entry. Otherwise, a SearchAPIError is returned.
+To search if an entry exists, use `get_subject` function to search for a Subject in the catalog. Below, the example code searches for the entry that was just published. If an entry with the Subject exists, then the return contains the metadata of the entry. Otherwise, a `SearchAPIError` is returned.
 
 ```python
 search_client.get_subject(INDEX_ID, entry['subject'])
