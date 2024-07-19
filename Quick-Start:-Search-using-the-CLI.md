@@ -47,7 +47,7 @@ For advanced query, the `advanced` option must be set to true.
 
 Globus API can find all entries that match the query in a single request, but it has a limit on the number of entries retrieved per request, with the default being 10. The `limit` option can be used to change the limit, by specifying the limit parameter. 
 
-# Publish from the Command Line
+# Search from the Command Line
 
 If you do not have an index ID, follow the steps [below](#get-index-id-if-you-do-not-have-one). Otherwise, start [here](#define-environment-variable) to set the environment variable.
 
