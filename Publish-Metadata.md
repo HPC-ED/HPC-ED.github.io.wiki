@@ -1,6 +1,6 @@
 # Prerequisites to Publish
 
-Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog.  To obtain these, send an email to hpc-ed-train@gmail.com identifying which institution you will be publishing training metadata for.  During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.  
+Publishers need (1) a Provider_ID and (2) credentials (a Client_ID and a Client_Secret) that are authorized to publish metadata to the HPC-ED catalog.  To obtain these, send an email to hpc.edu.train@gmail.com identifying which institution you will be publishing training metadata for.  During the Alpha testing phase, the credentials you are given may be shared between developers publishing at your institution.  
 
 Python 3 and Python packages (`globus-cli` or `globus-sdk`) must be installed to publish.  [Detailed instructions](#reference) are included below for reference.
 
