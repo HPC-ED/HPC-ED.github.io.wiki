@@ -1,6 +1,6 @@
 # Prerequisites to Publish
 
-* Get a Provider_ID and credentials (a Client_ID and a Client_Secret) by sending an email to hpc-ed-train@gmail.com 
+* Get a Provider_ID and credentials (a Client_ID and a Client_Secret) by sending an email to hpc.edu.train@gmail.com 
 * Install Python 3 (>= 3.7) and Python package `globus-cli`. Windows users should do [these additional steps](https://github.com/HPC-ED/HPC-ED.github.io/wiki/Publish-Metadata#windows-extra-steps-for-globus-cli) to complete the setup.
 
 # Publishing Formats
