@@ -1,6 +1,6 @@
 # Quick Start: Share with Google Sheets
 
-HPC-E allows you to share your organization's learning resources by entering them into Google Sheets. By filling out resource metadata (author, title, URL, abstract, etc) in a spreadsheet, they can easily be shared via the HPC-ED catalogs. View the [spreadsheet template](https://docs.google.com/spreadsheets/d/1dRxwIlmRcF5-6l8N55FNfr-Jnm3iudxd34d6xyxuDPM/edit?usp=sharing). 
+HPC-ED allows you to share your organization's learning resources by entering them into Google Sheets. By filling out resource metadata (author, title, URL, abstract, etc) in a spreadsheet, they can easily be shared via the HPC-ED catalogs. View the [spreadsheet template](https://docs.google.com/spreadsheets/d/1dRxwIlmRcF5-6l8N55FNfr-Jnm3iudxd34d6xyxuDPM/edit?usp=sharing). 
 
 Send a request to hpc.edu.train@gmail.com to initiate spreadsheet sharing for your organization. 
 
