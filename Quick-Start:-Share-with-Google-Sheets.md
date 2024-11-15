@@ -1,8 +1,8 @@
 # Quick Start: Share with Google Sheets
 
-HPC-ED now allows you to share your organization's learning resources by entering them into Google Sheets. By filling out the metadata (author, title, URL, abstract, etc) about resources in a spreadsheet, they can easily be shared to the HPC-ED catalogs. The template of the spreadsheet is linked [here](https://docs.google.com/spreadsheets/d/1dRxwIlmRcF5-6l8N55FNfr-Jnm3iudxd34d6xyxuDPM/edit?usp=sharing).
+HPC-E allows you to share your organization's learning resources by entering them into Google Sheets. By filling out resource metadata (author, title, URL, abstract, etc) in a spreadsheet, they can easily be shared via the HPC-ED catalogs. View the [spreadsheet template](https://docs.google.com/spreadsheets/d/1dRxwIlmRcF5-6l8N55FNfr-Jnm3iudxd34d6xyxuDPM/edit?usp=sharing). 
 
-Send a request to hpc.edu.train@gmail.com to obtain access to a copy of the spreadsheet for your organization. 
+Send a request to hpc.edu.train@gmail.com to initiate spreadsheet sharing for your organization. 
 
 
 # Spreadsheet Name
@@ -14,10 +14,8 @@ Your organization's name should not be changed or removed, as changing it causes
 Please change `[UpdateFrequency]` to `[Daily]`, `[Weekly]`, or `[Monthly]`, depending on how frequently the resources should be updated.
 
 
-# Filling Out the SpreadSheet.
+# Filling out the SpreadSheet
 
-In the [spreadsheet](https://docs.google.com/spreadsheets/d/1dRxwIlmRcF5-6l8N55FNfr-Jnm3iudxd34d6xyxuDPM/edit?usp=sharing), fill out one row for each resource you want to share. 
-
-Required metadata fields are highlighted in blue, and optional metadata fields are highlighted in orange. You can hover over field names to see a brief description or read "Required Metadata," "Optional Metadata," and "Example" worksheets for detailed explanations and examples. 
+When you get your spreadsheet, fill out one row for each resource you want to share. The spreadsheet provides extensive explanations of its components.
 
 The complete metadata documentation can be found here: https://github.com/HPC-ED/HPC-ED.github.io/wiki/Metadata-Description
