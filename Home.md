@@ -1,5 +1,7 @@
 # HPC‐ED Searching, Publishing, and Metadata
 
+Welcome to the HPC-ED Wiki Home. 
+
 ## Introduction
 
 This set of documents covers HPC-ED metadata publishing software tools and methods, with examples.
