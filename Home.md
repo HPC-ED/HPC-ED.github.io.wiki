@@ -1,6 +1,6 @@
 # HPC‐ED Searching, Publishing, and Metadata
 
-Welcome to the HPC-ED Wiki Home. 
+Welcome to the Wiki Home page. For HPC-ED Home, go to [hpc-ed.github.io](https://hpc-ed.github.io/)
 
 ## Introduction
 
